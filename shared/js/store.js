@@ -42,6 +42,12 @@ class Store {
             }
             if (parsed.settings && !parsed.settings.headerNav) {
               parsed.settings.headerNav = JSON.parse(JSON.stringify(INITIAL_SEED_DATA.settings.headerNav));
+            } else if (parsed.settings?.headerNav) {
+              const srvNav = parsed.settings.headerNav.find(n => n.id === 'nav-services');
+              if (srvNav && srvNav.href === 'page.html?slug=installation' && Array.isArray(srvNav.children) && srvNav.children.length > 0) {
+                srvNav.href = 'services.html';
+                srvNav.children = [];
+              }
             }
             return parsed;
           }

@@ -54,14 +54,10 @@ export const INITIAL_SEED_DATA = {
       {
         id: 'nav-services',
         label: 'Services',
-        href: 'page.html?slug=installation',
+        href: 'services.html',
         sortOrder: 2,
         visible: true,
-        children: [
-          { id: 'nav-srv-inst', label: 'Installation', href: 'page.html?slug=installation', sortOrder: 1, visible: true },
-          { id: 'nav-srv-deliv', label: 'Delivery', href: 'page.html?slug=delivery', sortOrder: 2, visible: true },
-          { id: 'nav-srv-meas', label: 'Measurements', href: 'page.html?slug=measurements', sortOrder: 3, visible: true }
-        ]
+        children: []
       },
       {
         id: 'nav-hardware',

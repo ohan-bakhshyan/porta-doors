@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>DOORS GALLERY — Services</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared/css/variables.css"/>
+
+  <style>
+    .dg-rich-content h1 { font-family: "Space Grotesk", sans-serif; font-size: 1.45rem; font-weight: 600; color: #141414; margin: 1.25rem 0 0.5rem; text-transform: uppercase; }
+    .dg-rich-content h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; font-weight: 600; color: #141414; margin: 1.15rem 0 0.5rem; text-transform: uppercase; }
+    .dg-rich-content h3 { font-family: "Space Grotesk", sans-serif; font-size: 1rem; font-weight: 600; color: #141414; margin: 1rem 0 0.4rem; }
+    .dg-rich-content p { color: #5c6066; line-height: 1.75; margin-bottom: 0.85rem; font-size: 14px; }
+    .dg-rich-content ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; color: #5c6066; }
+    .dg-rich-content ol { list-style: decimal; padding-left: 1.25rem; margin-bottom: 1rem; color: #5c6066; }
+    .dg-rich-content li { margin-bottom: 0.35rem; line-height: 1.65; }
+    .dg-rich-content a { color: #96751d; text-decoration: underline; }
+    .dg-rich-content blockquote { border-left: 3px solid #b8922a; padding: 0.5rem 1rem; margin: 1rem 0; color: #26282a; font-style: italic; background: #fbf8ef; }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#ffffff",
+            "surface-low": "#f8f8f6",
+            "surface-container": "#f1f0ec",
+            "on-surface": "#26282a",
+            "on-surface-variant": "#5c6066",
+            "secondary": "#6e7278",
+            "ink": "#141414",
+            "gold": "#b8922a",
+            "gold-dark": "#96751d",
+            "gold-light": "#e5c76b",
+            "gold-tint": "#fbf8ef",
+            "hairline": "#e5e3dc"
+          },
+          fontFamily: {
+            "headline": ["Space Grotesk", "sans-serif"],
+            "label": ["Space Grotesk", "sans-serif"],
+            "body": ["Inter", "sans-serif"]
+          },
+          maxWidth: { "fhd": "1240px" }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-[14px] text-on-surface antialiased">
+
+  <!-- ADMIN-MANAGED GLOBAL HEADER -->
+  <header id="site-header"></header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12 min-h-[75vh]">
+    <!-- Page Heading -->
+    <div class="mb-7">
+      <span class="font-label text-[10px] uppercase tracking-[0.22em] text-gold-dark font-semibold">Showroom Services</span>
+      <h1 class="font-headline text-2xl sm:text-3xl uppercase text-ink tracking-tight mt-1 font-medium">
+        Our Services
+      </h1>
+      <p class="text-xs sm:text-[13px] text-on-surface-variant mt-1.5 max-w-2xl">
+        Select a service below to view full details, process steps, and scheduling information managed by our showroom team.
+      </p>
+    </div>
+
+    <!-- 3 Interactive Service Cards (Icons + Names) -->
+    <section aria-label="Available Services" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8" id="services-cards-grid"></section>
+
+    <!-- Dynamic Service Content Panel (Populated from Admin Static Pages) -->
+    <section id="service-detail-panel" class="bg-white border border-hairline p-6 sm:p-8 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-hairline">
+        <div>
+          <span id="service-detail-subtitle" class="font-label text-[10px] uppercase tracking-[0.22em] text-gold-dark font-semibold">Service Details</span>
+          <h2 id="service-detail-title" class="font-headline text-xl sm:text-2xl uppercase text-ink tracking-tight mt-0.5 font-medium">Loading...</h2>
+        </div>
+        <button type="button" onclick="openServiceQuoteModal()"
+          class="bg-ink text-gold-light border border-gold/50 hover:bg-gold hover:text-white font-label text-[10px] font-medium uppercase tracking-[0.16em] px-4 py-2.5 transition-colors shrink-0 self-start sm:self-auto">
+          Request Service Quote
+        </button>
+      </div>
+
+      <div id="service-detail-hero-wrap" class="hidden my-6 aspect-[16/7] overflow-hidden bg-surface-container border border-hairline">
+        <img id="service-detail-hero-img" src="" alt="Service Banner" class="w-full h-full object-cover"/>
+      </div>
+
+      <article id="service-detail-body" class="dg-rich-content mt-5"></article>
+
+      <!-- Direct Showroom Contact Block -->
+      <div id="service-contact-block" class="hidden mt-8 p-5 bg-surface-low border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="font-label text-[10px] uppercase tracking-[0.2em] text-gold-dark font-semibold">Direct Showroom Desk</span>
+          <div class="mt-1.5 flex flex-wrap items-center gap-4 text-xs text-on-surface">
+            <a id="srv-contact-phone" href="tel:+18009427678" class="inline-flex items-center gap-1.5 font-label font-semibold text-ink hover:text-gold-dark">
+              <span class="material-symbols-outlined text-[16px] text-gold-dark">call</span>
+              <span id="srv-contact-phone-text">+1 (800) 942-7678</span>
+            </a>
+            <a id="srv-contact-email" href="mailto:sales@doorsgallery.net" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-gold-dark">
+              <span class="material-symbols-outlined text-[16px] text-gold-dark">mail</span>
+              <span id="srv-contact-email-text">sales@doorsgallery.net</span>
+            </a>
+          </div>
+        </div>
+        <button type="button" onclick="openServiceQuoteModal()"
+          class="bg-white border border-gold text-ink hover:bg-ink hover:text-gold-light font-label text-[10px] uppercase tracking-widest px-4 py-2.5 transition-colors shrink-0">
+          Schedule Consultation
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full bg-surface-low border-t border-hairline py-6 text-center font-label text-[10px] text-secondary uppercase tracking-wider">
+    <span id="services-footer-copy">© 2026 DOORS GALLERY. ALL RIGHTS RESERVED.</span>
+  </footer>
+
+  <script type="module" src="js/site-header.js"></script>
+  <script type="module">
+    import { store } from '../shared/js/store.js';
+    import { Utils } from '../shared/js/utils.js';
+    import { sanitizePageHtml } from './js/site-header.js';
+
+    const SERVICE_TYPES = [
+      {
+        slug: 'installation',
+        name: 'Installation',
+        icon: 'handyman',
+        tagline: 'Precision on-site fitting & hardware calibration'
+      },
+      {
+        slug: 'delivery',
+        name: 'Delivery',
+        icon: 'local_shipping',
+        tagline: 'Protected crated showroom & jobsite delivery'
+      },
+      {
+        slug: 'measurements',
+        name: 'Measurements',
+        icon: 'straighten',
+        tagline: 'On-site rough opening & wall verification'
+      }
+    ];
+
+    let activeServiceSlug = 'installation';
+
+    function resolveInitialService() {
+      const params = new URLSearchParams(window.location.search);
+      const requested = (params.get('service') || '').toLowerCase().trim();
+      if (SERVICE_TYPES.some(s => s.slug === requested)) {
+        return requested;
+      }
+      return SERVICE_TYPES[0].slug;
+    }
+
+    function renderServiceCards() {
+      const grid = document.getElementById('services-cards-grid');
+      if (!grid) return;
+
+      grid.innerHTML = SERVICE_TYPES.map(srv => {
+        const isActive = srv.slug === activeServiceSlug;
+        return `
+          <button type="button"
+            data-service-slug="${srv.slug}"
+            onclick="selectService('${srv.slug}')"
+            aria-pressed="${isActive ? 'true' : 'false'}"
+            class="text-left p-5 border transition-all flex items-start gap-4 cursor-pointer ${
+              isActive
+                ? 'bg-gold-tint border-gold shadow-sm ring-1 ring-gold/30'
+                : 'bg-white border-hairline hover:border-gold/70 hover:bg-surface-low'
+            }">
+            <div class="w-12 h-12 shrink-0 flex items-center justify-center border ${
+              isActive
+                ? 'bg-ink text-gold-light border-gold/60'
+                : 'bg-surface-low text-gold-dark border-hairline'
+            }">
+              <span class="material-symbols-outlined text-[24px]">${srv.icon}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-headline text-base uppercase font-semibold text-ink tracking-tight">${Utils.escapeHtml(srv.name)}</span>
+                ${isActive ? '<span class="font-label text-[9px] uppercase tracking-widest px-1.5 py-0.5 bg-gold text-white">Selected</span>' : ''}
+              </div>
+              <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">${Utils.escapeHtml(srv.tagline)}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderActiveServiceContent() {
+      const settings = store.getSettings();
+      const srvMeta = SERVICE_TYPES.find(s => s.slug === activeServiceSlug) || SERVICE_TYPES[0];
+      const page = store.getPageBySlug(srvMeta.slug);
+
+      const footerCopy = document.getElementById('services-footer-copy');
+      if (footerCopy) footerCopy.textContent = settings.copyright || '© 2026 DOORS GALLERY. ALL RIGHTS RESERVED.';
+
+      const titleEl = document.getElementById('service-detail-title');
+      const subtitleEl = document.getElementById('service-detail-subtitle');
+      const bodyEl = document.getElementById('service-detail-body');
+      const heroWrap = document.getElementById('service-detail-hero-wrap');
+      const heroImg = document.getElementById('service-detail-hero-img');
+      const contactBlock = document.getElementById('service-contact-block');
+
+      if (!page || page.isActive === false) {
+        subtitleEl.textContent = `Services / ${srvMeta.name}`;
+        titleEl.textContent = srvMeta.name;
+        bodyEl.innerHTML = `<p>Details for <strong>${Utils.escapeHtml(srvMeta.name)}</strong> can be added or updated from the Admin Panel under <strong>Static Pages</strong> (slug: <code>${Utils.escapeHtml(srvMeta.slug)}</code>).</p>`;
+        heroWrap.classList.add('hidden');
+        contactBlock.classList.remove('hidden');
+      } else {
+        document.title = `${settings.companyName || 'DOORS GALLERY'} — ${srvMeta.name} Service`;
+        subtitleEl.textContent = page.subtitle || `Services / ${srvMeta.name}`;
+        titleEl.textContent = page.title || srvMeta.name;
+        bodyEl.innerHTML = sanitizePageHtml(page.contentHtml);
+
+        if (page.heroImage) {
+          heroImg.src = page.heroImage;
+          heroWrap.classList.remove('hidden');
+        } else {
+          heroWrap.classList.add('hidden');
+        }
+
+        if (page.showContactBlock !== false) {
+          contactBlock.classList.remove('hidden');
+        } else {
+          contactBlock.classList.add('hidden');
+        }
+      }
+
+      const phone = settings.phone || '+1 (800) 942-7678';
+      const email = settings.email || 'sales@doorsgallery.net';
+      const phoneLink = document.getElementById('srv-contact-phone');
+      const phoneText = document.getElementById('srv-contact-phone-text');
+      const emailLink = document.getElementById('srv-contact-email');
+      const emailText = document.getElementById('srv-contact-email-text');
+      if (phoneLink) phoneLink.href = `tel:${phone.replace(/[^0-9+]/g, '')}`;
+      if (phoneText) phoneText.textContent = phone;
+      if (emailLink) emailLink.href = `mailto:${email}`;
+      if (emailText) emailText.textContent = email;
+    }
+
+    window.selectService = function(slug) {
+      if (!SERVICE_TYPES.some(s => s.slug === slug)) return;
+      activeServiceSlug = slug;
+      if (window.history && typeof window.history.replaceState === 'function') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('service', slug);
+        window.history.replaceState(null, '', url.toString());
+      }
+      renderServiceCards();
+      renderActiveServiceContent();
+    };
+
+    window.openServiceQuoteModal = function() {
+      const srvMeta = SERVICE_TYPES.find(s => s.slug === activeServiceSlug) || SERVICE_TYPES[0];
+      if (typeof window.openGlobalQuoteModal === 'function') {
+        window.openGlobalQuoteModal({
+          requestType: 'service_quote',
+          sourcePage: `Services Page — ${srvMeta.name}`,
+          summaryText: `Selected Service: ${srvMeta.name}`,
+          additionalInfo: {
+            source: 'Services Page (services.html)',
+            selectedService: srvMeta.name
+          }
+        });
+      }
+    };
+
+    function initServicesPage() {
+      activeServiceSlug = resolveInitialService();
+      renderServiceCards();
+      renderActiveServiceContent();
+    }
+
+    document.addEventListener('DOMContentLoaded', initServicesPage);
+    window.addEventListener('porta-store-updated', () => {
+      renderServiceCards();
+      renderActiveServiceContent();
+    });
+  </script>
+</body>
+</html>

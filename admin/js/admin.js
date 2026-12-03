@@ -1920,10 +1920,15 @@ function renderPagesTable() {
     return;
   }
 
-  tbody.innerHTML = pages.map(p => `
+  const serviceSlugs = new Set(['installation', 'delivery', 'measurements']);
+  tbody.innerHTML = pages.map(p => {
+    const previewHref = serviceSlugs.has(p.slug)
+      ? `../front/services.html?service=${encodeURIComponent(p.slug)}`
+      : `../front/page.html?slug=${encodeURIComponent(p.slug)}`;
+    return `
     <tr>
       <td><strong>${Utils.escapeHtml(p.title)}</strong></td>
-      <td><code>page.html?slug=${Utils.escapeHtml(p.slug)}</code></td>
+      <td><code>${serviceSlugs.has(p.slug) ? `services.html?service=${Utils.escapeHtml(p.slug)}` : `page.html?slug=${Utils.escapeHtml(p.slug)}`}</code></td>
       <td style="font-size:12px; color:var(--color-secondary);">${Utils.escapeHtml(p.subtitle || '—')}</td>
       <td>${p.showContactBlock !== false ? 'Shown' : 'Hidden'}</td>
       <td>
@@ -1934,12 +1939,13 @@ function renderPagesTable() {
       <td>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="btn btn-secondary btn-sm" onclick="openPageEditorModal('${p.id}')">Edit Content</button>
-          <a href="../front/page.html?slug=${encodeURIComponent(p.slug)}" target="_blank" class="btn btn-secondary btn-sm">Preview ↗</a>
+          <a href="${previewHref}" target="_blank" class="btn btn-secondary btn-sm">Preview ↗</a>
           <button type="button" class="btn btn-danger btn-sm" onclick="deleteStaticPage('${p.id}')">Delete</button>
         </div>
       </td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 }
 
 window.openPageEditorModal = function(pageId = null) {

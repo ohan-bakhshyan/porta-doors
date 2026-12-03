@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOORS GALLERY — How This Works (Admin User Guide)</title>
+  <link rel="stylesheet" href="../shared/css/variables.css">
+  <link rel="stylesheet" href="css/how-this-works.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <div class="guide-brand">
+        <img src="../shared/assets/logo-mark.png" alt="Doors Gallery Logo">
+        <div>
+          <div class="guide-brand-title">DOORS GALLERY — How This Works</div>
+          <div class="guide-brand-sub">Admin Platform &amp; CMS User Guide (16 Pages)</div>
+        </div>
+      </div>
+
+      <div class="guide-header-actions">
+        <a href="index.html" class="guide-btn guide-btn-primary">Open Admin Panel</a>
+        <a href="login.html" class="guide-btn">Admin Sign In</a>
+        <a href="../front/index.html" class="guide-btn">View Live Showroom</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Guide Shell -->
+  <div class="guide-shell">
+
+    <!-- Left Chapter Table of Contents -->
+    <aside class="guide-sidebar">
+      <div class="toc-header">
+        <span class="toc-title">Guide Chapters</span>
+        <span class="toc-badge">16 Pages</span>
+        <button type="button" id="toc-toggle-btn" class="toc-toggle-mobile" aria-expanded="true" aria-controls="toc-nav-body">
+          Chapters ▾
+        </button>
+      </div>
+
+      <nav id="toc-nav-body" class="toc-nav-body" aria-label="Chapter Table of Contents">
+        <div class="toc-group-label">Platform &amp; Storefront</div>
+        <div class="toc-list">
+          <button type="button" class="toc-item active" data-target-page="1" aria-current="page">
+            <span class="toc-item-main"><span class="toc-num">01</span><span class="toc-label">Platform &amp; Live Sync</span></span>
+            <span class="toc-tag">store.js</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="2">
+            <span class="toc-item-main"><span class="toc-num">02</span><span class="toc-label">Storefront &amp; Header</span></span>
+            <span class="toc-tag">front/</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="3">
+            <span class="toc-item-main"><span class="toc-num">03</span><span class="toc-label">3 Quote &amp; Order Flows</span></span>
+            <span class="toc-tag">INQ / ORD</span>
+          </button>
+        </div>
+
+        <div class="toc-group-label">Admin Panel Tabs (1–12)</div>
+        <div class="toc-list">
+          <button type="button" class="toc-item" data-target-page="4">
+            <span class="toc-item-main"><span class="toc-num">04</span><span class="toc-label">1. Overview</span></span>
+            <span class="toc-tag">dashboard</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="5">
+            <span class="toc-item-main"><span class="toc-num">05</span><span class="toc-label">2. Doors &amp; Specs</span></span>
+            <span class="toc-tag">doors</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="6">
+            <span class="toc-item-main"><span class="toc-num">06</span><span class="toc-label">3. Brands</span></span>
+            <span class="toc-tag">brands</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="7">
+            <span class="toc-item-main"><span class="toc-num">07</span><span class="toc-label">4. Categories</span></span>
+            <span class="toc-tag">categories</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="8">
+            <span class="toc-item-main"><span class="toc-num">08</span><span class="toc-label">5. 8 Systems</span></span>
+            <span class="toc-tag">systems</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="9">
+            <span class="toc-item-main"><span class="toc-num">09</span><span class="toc-label">6. Promotions &amp; Groups</span></span>
+            <span class="toc-tag">promotions</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="10">
+            <span class="toc-item-main"><span class="toc-num">10</span><span class="toc-label">7. Completed Projects</span></span>
+            <span class="toc-tag">projects</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="11">
+            <span class="toc-item-main"><span class="toc-num">11</span><span class="toc-label">8. Order Requests</span></span>
+            <span class="toc-tag">inquiries</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="12">
+            <span class="toc-item-main"><span class="toc-num">12</span><span class="toc-label">9. Header Navigation</span></span>
+            <span class="toc-tag">header-nav</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="13">
+            <span class="toc-item-main"><span class="toc-num">13</span><span class="toc-label">10. Static Pages</span></span>
+            <span class="toc-tag">pages</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="14">
+            <span class="toc-item-main"><span class="toc-num">14</span><span class="toc-label">11. Homepage Sections</span></span>
+            <span class="toc-tag">homepage-sections</span>
+          </button>
+          <button type="button" class="toc-item" data-target-page="15">
+            <span class="toc-item-main"><span class="toc-num">15</span><span class="toc-label">12. Settings &amp; Account</span></span>
+            <span class="toc-tag">settings</span>
+          </button>
+        </div>
+
+        <div class="toc-group-label">Data &amp; Product Architecture</div>
+        <div class="toc-list">
+          <button type="button" class="toc-item" data-target-page="16">
+            <span class="toc-item-main"><span class="toc-num">16</span><span class="toc-label">Product &amp; Data Architecture</span></span>
+            <span class="toc-tag">schema</span>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Guide Content Column -->
+    <main class="guide-main">
+
+      <!-- Primary Pagination Navigation Bar -->
+      <nav class="pagination-bar" aria-label="Guide Pagination">
+        <div class="pagination-top-row">
+          <div>
+            <span class="page-readout" id="page-readout">Page 1 of 16</span>
+            <span class="page-readout-sub" id="page-readout-title">Platform Architecture &amp; Live Sync</span>
+          </div>
+          <div class="pagination-prev-next">
+            <button type="button" class="page-nav-btn" id="btn-prev-top" disabled aria-disabled="true">← Previous</button>
+            <button type="button" class="page-nav-btn" id="btn-next-top">Next →</button>
+          </div>
+        </div>
+        <div class="page-numbers" id="page-numbers-bar" role="group" aria-label="Direct page numbers"></div>
+      </nav>
+
+      <!-- ================= PAGE 1 ================= -->
+      <section class="guide-page is-active" id="page-1" data-page="1" data-title="Platform Architecture &amp; Live Sync">
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 01 • Platform Overview</span>
+          <span class="code-pill">server.js</span>
+          <span class="code-pill">shared/js/store.js</span>
+          <span class="code-pill">shared/js/seed-data.js</span>
+        </div>
+        <h1>Platform Architecture &amp; End-to-End Live Sync</h1>
+        <p class="page-lead">
+          How the Doors Gallery Architectural Doors Catalog &amp; CMS Platform runs, stores data in your browser, seeds initial content, and synchronizes Admin edits directly to the live storefront without a backend database server.
+        </p>
+
+        <div class="guide-section">
+          <h2>1. Static Server &amp; Entry Points (<code>server.js</code>)</h2>
+          <p>
+            The application is served by <code>server.js</code>, a zero-dependency Node.js ESM static HTTP server (listening on <code>process.env.PORT || 3000</code>). It serves files straight from the workspace root with no server-side API routes or remote database:
+          </p>
+          <ul class="guide-list">
+            <li><strong>Gateway Hub (<code>/index.html</code>)</strong>: Launchpad linking to the Showroom Homepage (<code>front/index.html</code>), Catalog (<code>front/catalog.html</code>), and Admin CMS (<code>admin/index.html</code>), noting default demo credentials <code>admin</code> / <code>admin</code>.</li>
+            <li><strong>Public Storefront (<code>/front/*</code>)</strong>: Customer-facing showroom pages, catalog filters, product configurator, brand pages, and CMS static pages.</li>
+            <li><strong>Admin CMS (<code>/admin/*</code>)</strong>: Protected by a client-side session check in <code>admin/js/admin.js</code> (redirects to <code>admin/login.html</code> if unauthenticated). This guide (<code>admin/how-this-works.html</code>) stays directly accessible without redirecting so you can read it anytime.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h2>2. Browser Storage Keys &amp; Automatic Seeding</h2>
+          <p>
+            All catalog, CMS, and quote state lives in the browser's storage for the active site origin (for example <code>http://localhost:3000</code>), managed by the singleton <code>store</code> in <code>shared/js/store.js</code>:
+          </p>
+          <div class="table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Storage Key</th>
+                  <th>Storage Type</th>
+                  <th>Purpose &amp; Contents</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>dg_store_v4</code></td>
+                  <td><code>localStorage</code></td>
+                  <td>Master CMS &amp; catalog database containing 12 top-level collections: <code>admins</code>, <code>settings</code> (incl. <code>headerNav</code>, <code>heroBanners</code>, <code>sectionConfigs</code>, <code>showrooms</code>), <code>pages</code>, <code>brands</code>, <code>categories</code>, <code>mechanicalSystems</code>, <code>productGroups</code>, <code>promotions</code>, <code>doors</code>, <code>projects</code>, <code>testimonials</code>, and <code>inquiries</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>dg_spec_list_v4</code></td>
+                  <td><code>localStorage</code></td>
+                  <td>Customer's multi-door Specification List drawer items added on <code>front/product.html</code> or the storefront, submitted together with the homepage <code>#inquiry</code> form.</td>
+                </tr>
+                <tr>
+                  <td><code>porta_admin_session</code></td>
+                  <td><code>sessionStorage</code></td>
+                  <td>Active admin login session (<code>token</code>, <code>adminId</code>, <code>username</code>, <code>name</code>, <code>role</code>, <code>timestamp</code>). Cleared on Sign Out or when closing the browser tab/session.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            On first load, <code>store.js</code> checks <code>localStorage['dg_store_v4']</code>. If missing or invalid (lacking <code>doors</code>, <code>brands</code>, <code>categories</code>, or <code>admins</code>), it automatically clones <code>INITIAL_SEED_DATA</code> from <code>shared/js/seed-data.js</code> (20 door/hardware SKUs, 4 brands, 8 categories, 8 mechanical systems, 4 static pages, 3 hero banners, 3 projects, 3 testimonials, 2 product groups, and default promotions) and writes <code>dg_store_v4</code>. If an existing store lacks <code>pages</code> or <code>settings.headerNav</code>, <code>store.js</code> safely backfills them from seed data.
+          </p>
+        </div>
+
+        <div class="guide-section">
+          <h2>3. Real-Time Live Sync (Admin ↔ Storefront)</h2>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-step-num">STEP 01</div>
+              <div class="flow-step-title">Admin Saves Change</div>
+              <p>Any edit in the Admin Panel calls a mutator on <code>store</code> (e.g., <code>saveDoor()</code>, <code>saveHeaderNav()</code>, <code>saveGlobalSettings()</code>).</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num">STEP 02</div>
+              <div class="flow-step-title"><code>saveToStorage()</code> Writes</div>
+              <p>Writes updated JSON to <code>localStorage['dg_store_v4']</code> and fires custom event <code>porta-store-updated</code> in the current tab.</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num">STEP 03</div>
+              <div class="flow-step-title">Cross-Tab Propagation</div>
+              <p>The browser fires the native <code>storage</code> event to every other open tab on the same origin; <code>store.js</code> refreshes <code>this.data</code> and dispatches <code>porta-store-updated</code>.</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num">STEP 04</div>
+              <div class="flow-step-title">Storefront Re-Renders</div>
+              <p>Open <code>front/index.html</code>, <code>catalog.html</code>, <code>product.html</code>, and <code>page.html</code> tabs update instantly without reloading.</p>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Important Browser Portability Note:</strong> Because changes live in your local browser's <code>localStorage</code> for that origin, they appear immediately across tabs in the <em>same browser</em>—not on separate devices or browsers automatically. To back up or transfer your showroom configuration, use <strong>Export Database JSON</strong> in <em>Settings &amp; Account</em> (<code>settings</code>).
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 2 ================= -->
+      <section class="guide-page" id="page-2" data-page="2" data-title="Public Storefront &amp; Shared Global Header" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 02 • Storefront Architecture</span>
+          <span class="code-pill">front/js/site-header.js</span>
+          <span class="code-pill">front/*.html</span>
+        </div>
+        <h1>Public Storefront Pages &amp; Shared Global Header</h1>
+        <p class="page-lead">
+          Every customer-facing page reads live from <code>dg_store_v4</code> and shares a unified, admin-controlled sticky header and global quote modal via <code>front/js/site-header.js</code>.
+        </p>
+
+        <div class="guide-section">
+          <h2>1. Shared Global Header (<code>front/js/site-header.js</code>)</h2>
+          <p>
+            Included on all five storefront pages, <code>initSiteHeader()</code> renders <code>#site-header</code> on page load and re-renders automatically on <code>porta-store-updated</code>:
+          </p>
+          <ul class="guide-list">
+            <li><strong>Logo &amp; Brand Wordmark</strong>: Reads <code>settings.logoUrl</code> (default <code>../shared/assets/logo-mark.png</code>) and <code>settings.companyName</code>.</li>
+            <li><strong>Admin-Managed Navigation &amp; Dropdowns</strong>: Renders all visible items from <code>settings.headerNav</code> (filtering <code>visible !== false</code>). Items with visible <code>children[]</code> open dropdown panels on hover or click (<code>toggleDesktopDropdown()</code>) and accordion submenus inside the mobile drawer (<code>#mobile-nav-drawer</code>).</li>
+            <li><strong>Action Buttons</strong>: Displays the <strong>Request Quote</strong> button (opens <code>#global-quote-modal</code>) and the circular <strong>Admin CMS</strong> gear link (<code>../admin/index.html</code>).</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h2>2. All Five Storefront Pages</h2>
+          <div class="table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Page &amp; Script</th>
+                  <th>URL Parameters</th>
+                  <th>Live Storefront Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>front/index.html</code><br><span class="code-pill">front/js/main.js</span></td>
+                  <td>None (<code>#inquiry</code> anchor)</td>
+                  <td>Renders the 3-slide rotating hero carousel, 5 toggleable showcase sections (<code>categories</code>, <code>newArrivals</code> up to 5 doors tagged <code>New Arrival</code>, <code>bestSellers</code> up to 5 doors tagged <code>Best Seller</code> with category filter tabs, <code>mechanicalSystems</code> 8 typologies, <code>projects</code> case studies), customer testimonials, the <code>#inquiry</code> quote form, CAD/BIM resource bar, and the <code>#spec-drawer</code> Specification List.</td>
+                </tr>
+                <tr>
+                  <td><code>front/catalog.html</code><br><span class="code-pill">front/js/catalog.js</span></td>
+                  <td><code>?category=&lt;slug&gt;</code>, <code>?brand=&lt;slug&gt;</code>, <code>?system=&lt;id&gt;</code>, <code>?tag=&lt;tag&gt;</code>, <code>?promo=active</code></td>
+                  <td>Interactive 4-column active-door grid with live search (<code>#cat-search</code>), Brand/Category/System/Tag filters, URL pre-filtering, promotional discount badges, Reset button, and <code>#spec-drawer</code>. Only doors with <code>isActive: true</code> appear.</td>
+                </tr>
+                <tr>
+                  <td><code>front/product.html</code><br><span class="code-pill">front/js/product.js</span></td>
+                  <td><code>?slug=&lt;slug&gt;</code> or <code>?id=&lt;id&gt;</code> (defaults to first active door)</td>
+                  <td>Multi-image gallery, live architectural door configurator (see below), 5 detail tabs (<em>Description</em>, <em>Technical Information</em>, <em>Shipping &amp; Will-Call</em>, <em>How to Order</em>, <em>Customer Reviews</em>), Related Doors, <strong>Request a Quote</strong> drawer (<code>#quote-order-drawer</code>), and <strong>Add to Spec List</strong> drawer (<code>#spec-drawer</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>front/brand.html</code><br><span class="code-pill">inline module</span></td>
+                  <td><code>?slug=&lt;brand-slug&gt;</code> (defaults to first brand)</td>
+                  <td>Displays brand hero banner, origin country, architectural bio, and all active doors assigned to that brand. <em>Note:</em> <code>brand.html</code> renders on <code>DOMContentLoaded</code> and does not listen to <code>porta-store-updated</code>, so reload the tab after editing a brand.</td>
+                </tr>
+                <tr>
+                  <td><code>front/page.html</code><br><span class="code-pill">inline module</span></td>
+                  <td><code>?slug=&lt;page-slug&gt;</code> (defaults to <code>about-us</code>)</td>
+                  <td>Renders rich-text CMS pages (such as <em>About Us</em>, <em>Installation</em>, <em>Delivery</em>, <em>Measurements</em>) sanitized via <code>sanitizePageHtml()</code>, optional hero image, and optional Direct Showroom Contact block. Inactive pages (<code>isActive === false</code>) display "Page Not Found".</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h2>3. Product Configurator Pricing &amp; Spec List Drawer (<code>front/product.html</code>)</h2>
+          <p>
+            On <code>front/product.html</code>, customers customize a door before requesting a quote or adding it to their Spec List (<code>dg_spec_list_v4</code>):
+          </p>
+          <div class="card-grid">
+            <div class="info-card">
+              <div class="info-card-title">Finish &amp; Mechanical System</div>
+              <p>Finish chips come from <code>door.specs.finishes</code>. Selecting any of the 8 systems updates the CAD diagram; double/multi-panel systems (<code>sys-double-swing</code>, <code>sys-double-pocket</code>, <code>sys-bypass</code>, <code>sys-bifold</code>) apply a <strong>1.65×</strong> base price multiplier and switch widths from Single (<code>24"–36"</code>) to Double (<code>48"–72"</code>).</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Heights &amp; Frame Packages</div>
+              <p>Heights add fixed amounts: <code>80"</code> (+$0), <code>84"</code> (+$120), <code>92 1/2"</code> (+$240), <code>96"</code> (+$320), <code>108"</code> (+$540). Frame options: <strong>Slab Only</strong> (+$0), <strong>Concealed Aluminum Subframe + 3D Hinges</strong> (+$340), or <strong>Complete Set</strong> (+$490), plus Swing Handing and Quantity.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 3 ================= -->
+      <section class="guide-page" id="page-3" data-page="3" data-title="Simplified 3-Field Quote &amp; Order Flows" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 03 • Lead &amp; Order Capture</span>
+          <span class="code-pill">INQ-XXXX</span>
+          <span class="code-pill">ORD-XXXX</span>
+        </div>
+        <h1>Simplified 3-Field Quote &amp; Order Request Flows</h1>
+        <p class="page-lead">
+          All customer quote and order capture across the storefront uses a streamlined 3-field form (<strong>Full Name</strong>, <strong>Phone Number</strong>, <strong>Email Address</strong>) so trade and retail buyers can submit inquiries in seconds. Every submission lands immediately in <code>dg_store_v4.inquiries</code> and appears in Admin Tab 8 (<em>Order Requests</em>).
+        </p>
+
+        <div class="guide-section">
+          <h2>1. Shared Validation Rules</h2>
+          <p>Before calling <code>store.submitInquiry(...)</code>, all three storefront forms enforce the exact same validation checks from <code>front/js/site-header.js</code>:</p>
+          <ul class="guide-list">
+            <li><strong>Full Name</strong>: Checked by <code>validateTwoWordFullName(value)</code> — trimmed input split on whitespace must contain <strong>at least 2 non-empty words</strong> (first name and last name).</li>
+            <li><strong>Phone Number</strong>: Must be non-empty after trimming.</li>
+            <li><strong>Email Address</strong>: Must be non-empty and contain the <code>@</code> symbol.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h2>2. Comparison of All 3 Storefront Quote / Order Flows</h2>
+          <div class="table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Flow &amp; Trigger</th>
+                  <th>Form Fields &amp; IDs</th>
+                  <th>Record Created (<code>dg_store_v4.inquiries</code>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Global Header Quote Modal</strong><br><span class="code-pill">front/js/site-header.js</span><br>Opened by header <em>Request Quote</em> button, Hero secondary CTA (<code>#quote-modal</code>), or Static Page contact block.</td>
+                  <td><code>#gqm-fullname</code>, <code>#gqm-phone</code>, <code>#gqm-email</code> (plus optional <code>#gqm-context-box</code> if opened with context).</td>
+                  <td>Creates <code>INQ-XXXX</code> with <code>requestType: 'quick_quote'</code> (unless overridden by context), <code>status: 'new'</code>, <code>sourcePage</code>, and <code>additionalInfo.source</code> recording the exact page URL. Displays <code>Reference: #INQ-XXXX</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Homepage <code>#inquiry</code> Form</strong><br><span class="code-pill">front/index.html</span> + <span class="code-pill">front/js/main.js</span><br>Bottom quote section on the showroom homepage (<code>#architectural-inquiry-form</code>).</td>
+                  <td><code>#inq-name</code>, <code>#inq-phone</code>, <code>#inq-email</code>.</td>
+                  <td>Creates <code>INQ-XXXX</code> with <code>requestType: 'homepage_quote'</code> and <code>sourcePage: 'Homepage Quote Section'</code>. Automatically reads <code>store.getSpecList()</code> (<code>dg_spec_list_v4</code>), attaches all saved door items to <code>items[]</code>, records <code>specListCount</code>, shows <code>#inq-success-msg</code>, and clears the Spec List if non-empty.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Product Detail Quote Drawer</strong><br><span class="code-pill">front/product.html</span> + <span class="code-pill">front/js/product.js</span><br>Opened via <em>Request a Quote</em> (<code>openQuoteOrderMenu()</code>) on any product page.</td>
+                  <td><code>#qo-name</code>, <code>#qo-phone</code>, <code>#qo-email</code> + live summary box <code>#quote-menu-product-summary</code>.</td>
+                  <td>Calls <code>buildCurrentConfiguredItem()</code> and creates <code>ORD-XXXX</code> with <code>requestType: 'product_order'</code>, <code>sourcePage: 'Product Detail Page'</code>, <code>items: [item]</code>, <code>totalEstimate: item.lineTotal</code>, <code>dealValue: item.lineTotal</code>, and detailed <code>additionalInfo</code> (SKU, finish, system, dimensions, frame package, handing, qty, unit &amp; total price). Displays <code>Order Request ID: #ORD-XXXX</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>ID Prefix Rule in <code>store.submitInquiry()</code>:</strong> Product Detail submissions (<code>requestType === 'product_order'</code>) automatically receive an <code>ORD-XXXX</code> ID with pre-calculated <code>dealValue</code>, while Global Header and Homepage quote requests receive an <code>INQ-XXXX</code> ID. Both start at pipeline stage <code>new</code> with an initial timestamped <code>stageHistory</code> entry.
+        </div>
+      </section>
+
+      <!-- ================= PAGE 4 (TAB 1: DASHBOARD) ================= -->
+      <section class="guide-page" id="page-4" data-page="4" data-title="Admin Tab 1: Overview (dashboard)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 04 • Admin Tab 1 of 12</span>
+          <span class="code-pill">data-tab="dashboard"</span>
+          <span class="code-pill">#tab-dashboard</span>
+        </div>
+        <h1>Tab 1: Overview (<code>dashboard</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>Overview</strong>. The executive landing view displayed immediately after signing in at <code>admin/login.html</code>, summarizing catalog metrics and the five newest customer quote/order requests.
+        </p>
+
+        <div class="guide-section">
+          <h2>Key Metrics (6 KPI Cards)</h2>
+          <div class="table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>KPI Card Label</th>
+                  <th>Element ID</th>
+                  <th>Actual Data Calculation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Active Doors in Showroom</td>
+                  <td><code>#kpi-doors</code></td>
+                  <td>Displays <code>store.getDoors().length</code> — the <strong>total count of all door records</strong> (both active and inactive/draft) in <code>dg_store_v4.doors</code>.</td>
+                </tr>
+                <tr>
+                  <td>Partner Brands</td>
+                  <td><code>#kpi-brands</code></td>
+                  <td>Total count of brands in <code>dg_store_v4.brands</code>.</td>
+                </tr>
+                <tr>
+                  <td>Door Categories</td>
+                  <td><code>#kpi-categories</code></td>
+                  <td>Total count of categories in <code>dg_store_v4.categories</code>.</td>
+                </tr>
+                <tr>
+                  <td>Active Promotions</td>
+                  <td><code>#kpi-promos</code></td>
+                  <td>Count of campaigns in <code>dg_store_v4.promotions</code> where <code>isActive === true</code>.</td>
+                </tr>
+                <tr>
+                  <td>Built Case Studies</td>
+                  <td><code>#kpi-projects</code></td>
+                  <td>Total count of portfolio projects in <code>dg_store_v4.projects</code>.</td>
+                </tr>
+                <tr>
+                  <td>Pending Inquiries</td>
+                  <td><code>#kpi-inquiries</code></td>
+                  <td>Count of requests in <code>dg_store_v4.inquiries</code> currently at pipeline stage <code>status === 'new'</code> (matches the sidebar badge <code>#badge-inquiries-count</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h2>Actions &amp; Recent Requests Table</h2>
+          <ul class="guide-list">
+            <li><strong><code>+ New Door Specification</code></strong>: Shortcut button that opens the Door Editor modal (<code>#modal-door</code>) directly from the Overview tab without switching to <em>Doors &amp; Specs</em>.</li>
+            <li><strong><code>Open Deal Pipeline →</code></strong>: Switches directly to Tab 8 (<code>inquiries</code>) to manage and close open leads.</li>
+            <li><strong>Recent Order &amp; Quote Requests (<code>#dashboard-recent-inquiries</code>)</strong>: Read-only table listing the 5 newest inquiries sorted by <code>createdAt</code> descending, displaying <em>Order / Ref</em>, <em>Customer</em>, <em>Delivery / Role</em>, <em>Location</em>, <em>Deal Value</em>, <em>Pipeline Stage</em> badge, and <em>Date</em>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 5 (TAB 2: DOORS) ================= -->
+      <section class="guide-page" id="page-5" data-page="5" data-title="Admin Tab 2: Doors &amp; Specs (doors)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 05 • Admin Tab 2 of 12</span>
+          <span class="code-pill">data-tab="doors"</span>
+          <span class="code-pill">#tab-doors</span>
+        </div>
+        <h1>Tab 2: Doors &amp; Specs (<code>doors</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>Doors &amp; Specifications</strong>. Full catalog management for architectural door models, multi-image galleries, pricing, merchandising badges, engineering specs, and showroom visibility.
+        </p>
+
+        <div class="guide-section">
+          <h2>Search, Filters &amp; Inline Table Controls</h2>
+          <ul class="guide-list">
+            <li><strong>5 Filter Controls</strong>: Search input (<code>#door-search</code> matching name, SKU, or description) plus dropdowns for Brand (<code>#door-filter-brand</code>), Category (<code>#door-filter-category</code>), Mechanical System (<code>#door-filter-system</code>), and Tag (<code>#door-filter-tag</code>: <em>New Arrival</em> / <em>Best Seller</em>).</li>
+            <li><strong>Inline Merchandising Toggles</strong>: Click <code>New Arrival</code> or <code>Best Seller</code> directly in any row to toggle <code>door.tags</code> (<code>toggleDoorTag</code>) — immediately updating the homepage <em>New Models</em> and <em>Category Best Sellers</em> carousels (up to 5 active models each).</li>
+            <li><strong>Inline Status Pill &amp; Price Preview</strong>: Click the <code>Active</code> / <code>Inactive</code> pill (<code>toggleDoorActive</code>) to publish or hide a door from the storefront. <em>Effective Price</em> automatically shows strikethrough pricing and a discount badge when a promotion applies.</li>
+            <li><strong>Row Links &amp; Delete</strong>: Clicking a model name opens <code>../front/product.html?slug=...</code>; clicking a brand opens <code>../front/brand.html?slug=...</code>. Deleting a door prompts <code>confirm()</code> and removes its ID from any <code>productGroups</code>.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h2>Door Editor Modal (<code>#modal-door</code>)</h2>
+          <div class="card-grid">
+            <div class="info-card">
+              <div class="info-card-title">Core Identity &amp; Taxonomy</div>
+              <ul>
+                <li><strong>Required</strong>: Door Name (<code>#door-name</code>), Model SKU (<code>#door-sku</code>), Base Price (<code>#door-basePrice</code>), Manufacturer Brand (<code>#door-brandId</code>), Mechanical System (<code>#door-systemId</code>).</li>
+                <li><strong>Optional Slug</strong>: Auto-generated &amp; deduplicated via <code>generateUniqueDoorSlug()</code> if left blank.</li>
+                <li><strong>Tags &amp; Categories</strong>: Checkboxes for <code>New Arrival</code>, <code>Best Seller</code>, and all categories (<code>#door-categories-checklist</code>).</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Multi-Image Gallery &amp; Specs</div>
+              <ul>
+                <li><strong>Gallery Manager</strong>: Paste an image URL (<code>+ Add URL</code>) or click <code>Upload File</code> (stored as base64 DataURL). Edit per-image captions, click <code>Set Primary</code> (cover image), or <code>Remove</code>.</li>
+                <li><strong>Engineering Specs</strong>: Acoustic Rating, Max Height, Frame/Jamb Profile, Latches/Hinges, Core Material, comma-separated Finishes (defaults to <code>['Standard Millwork']</code>), and Lead Time.</li>
+                <li><strong>Status</strong>: <code>Active in Showroom</code> (<code>true</code>) or <code>Deactivated / Draft</code> (<code>false</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 6 (TAB 3: BRANDS) ================= -->
+      <section class="guide-page" id="page-6" data-page="6" data-title="Admin Tab 3: Partner Brands (brands)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 06 • Admin Tab 3 of 12</span>
+          <span class="code-pill">data-tab="brands"</span>
+          <span class="code-pill">#tab-brands</span>
+        </div>
+        <h1>Tab 3: Brands (<code>brands</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>Architectural Brands Management</strong> (sidebar: <strong>Brands</strong>). Manage partner manufacturers and collections, each with a dedicated public showcase URL.
+        </p>
+
+        <div class="guide-section">
+          <h2>Brand Table &amp; Editor Modal (<code>#modal-brand</code>)</h2>
+          <ul class="guide-list">
+            <li><strong>Table (<code>#brands-table-body</code>)</strong>: Lists Brand Name, Slug, Origin Country, Bio/Overview, Attached Doors count (clickable link to <code>../front/brand.html?slug=...</code>), Status (<code>Active</code>/<code>Inactive</code>), and <code>Edit</code> / <code>Delete</code> actions.</li>
+            <li><strong><code>+ Add Partner Brand</code> / Edit Modal Fields</strong>: Brand Name (<code>#brand-name</code>, required), Slug (<code>#brand-slug</code>), Country of Origin (<code>#brand-originCountry</code>, required), Hero Banner Image URL (<code>#brand-heroBanner</code>), Brand Bio (<code>#brand-bio</code>), and Status (<code>#brand-isActive</code>).</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h2>Safe Brand Deletion (<code>#modal-brand-reassign</code>)</h2>
+          <p>
+            To prevent orphaned doors, deleting a brand behaves differently depending on whether doors are attached:
+          </p>
+          <ul class="guide-list">
+            <li><strong>0 Attached Doors</strong>: Uses a standard browser <code>confirm()</code> dialog and removes the brand immediately.</li>
+            <li><strong>1 or More Attached Doors</strong>: Opens the <strong>Safe Brand Deletion</strong> modal (<code>#modal-brand-reassign</code>). Choose either another active brand to reassign all attached doors to, or select <code>Deactivate doors (Do not delete)</code> (<code>""</code>), which keeps the door records in <code>dg_store_v4.doors</code> with <code>isActive = false</code>.</li>
+          </ul>
+          <div class="callout">
+            <strong>Storefront Sync Note:</strong> Brand dropdowns on <code>front/catalog.html</code> update immediately via <code>porta-store-updated</code>. However, an already-open <code>front/brand.html?slug=...</code> tab renders only on <code>DOMContentLoaded</code> and requires a browser refresh to display edited brand metadata.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 7 (TAB 4: CATEGORIES) ================= -->
+      <section class="guide-page" id="page-7" data-page="7" data-title="Admin Tab 4: Categories (categories)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 07 • Admin Tab 4 of 12</span>
+          <span class="code-pill">data-tab="categories"</span>
+          <span class="code-pill">#tab-categories</span>
+        </div>
+        <h1>Tab 4: Categories (<code>categories</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>Door Categories &amp; Typologies</strong> (sidebar: <strong>Categories</strong>). Organize door collections, control display order, upload cover photos, and bulk-assign doors bidirectionally.
+        </p>
+
+        <div class="guide-section">
+          <h2>Category Table &amp; Editor Modal (<code>#modal-category</code>)</h2>
+          <ul class="guide-list">
+            <li><strong>Table (<code>#categories-table-body</code>)</strong>: Sorted ascending by <code>sortOrder</code>. Displays Order, Category Name, Slug, Description, an interactive <code>X Doors (Assign)</code> button, Status pill, and <code>Edit</code> / <code>Delete</code> buttons.</li>
+            <li><strong>Category Form Fields</strong>: Category Name (<code>#category-name</code>, required), Slug (<code>#category-slug</code>), Sort Order (<code>#category-sortOrder</code>, defaults to <code>categories.length + 1</code> when creating), Cover Image URL (<code>#category-coverImage</code>), Description (<code>#category-description</code>), and Status (<code>#category-isActive</code>).</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h2>Bidirectional Door Assignment &amp; Safe Deletion</h2>
+          <div class="card-grid">
+            <div class="info-card">
+              <div class="info-card-title">Assign Doors (<code>#modal-category-doors</code>)</div>
+              <p>Click <code>X Doors (Assign)</code> in any category row to open a checklist of every door (with SKU). Checking/unchecking doors and clicking <strong>Save Assignments</strong> runs <code>store.assignDoorsToCategory(catId, selectedDoorIds)</code>, updating <code>door.categoryIds</code> across all affected doors simultaneously.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Safe Deletion (<code>#modal-category-reassign</code>)</div>
+              <p>If doors belong to the category being deleted, <code>#modal-category-reassign</code> prompts you to either reassign those doors to another category or unassign the category from them cleanly.</p>
+            </div>
+          </div>
+          <p style="margin-top: 12px;">
+            <strong>Storefront Impact:</strong> Directly drives the <em>Product Categories</em> showcase grid on <code>front/index.html</code> (when enabled), category filter tabs in <em>Category Best Sellers</em>, and the Category filter dropdown + <code>?category=&lt;slug&gt;</code> links on <code>front/catalog.html</code>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 8 (TAB 5: 8 SYSTEMS) ================= -->
+      <section class="guide-page" id="page-8" data-page="8" data-title="Admin Tab 5: 8 Mechanical Systems (systems)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 08 • Admin Tab 5 of 12</span>
+          <span class="code-pill">data-tab="systems"</span>
+          <span class="code-pill">#tab-systems</span>
+        </div>
+        <h1>Tab 5: 8 Systems (<code>systems</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>8 Mechanical Typologies</strong> (sidebar: <strong>8 Systems</strong>, static badge <code>8</code>). Displays the fixed directory of eight architectural door opening mechanisms with inline CAD vector diagrams.
+        </p>
+
+        <div class="guide-section">
+          <h2>The 8 Fixed Mechanical Typologies</h2>
+          <p>
+            Because every door SKU, product configurator pricing rule, and homepage hardware showcase maps to this core engineering taxonomy, there are <strong>no Add or Delete buttons</strong> on this tab:
+          </p>
+          <div class="table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>System Name</th>
+                  <th>Code</th>
+                  <th>System Name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>SW-101</code></td>
+                  <td>Single Swing</td>
+                  <td><code>BN-505</code></td>
+                  <td>Barn System</td>
+                </tr>
+                <tr>
+                  <td><code>PK-202</code></td>
+                  <td>Single Pocket</td>
+                  <td><code>BP-606</code></td>
+                  <td>Bypass System</td>
+                </tr>
+                <tr>
+                  <td><code>DS-303</code></td>
+                  <td>Double Swing</td>
+                  <td><code>BF-707</code></td>
+                  <td>Bifold System</td>
+                </tr>
+                <tr>
+                  <td><code>DP-404</code></td>
+                  <td>Double Pocket</td>
+                  <td><code>CB-808</code></td>
+                  <td>Concealed Barn</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h2>Editing Engineering Specs (<code>Edit Specs</code>)</h2>
+          <p>
+            Each row in <code>#systems-table-body</code> displays <em>Code</em>, <em>CAD Diagram</em> (inline SVG), <em>System Name</em>, <em>Capacity</em>, <em>Max Height / Span</em>, <em>Subframe Profile</em>, <em>Description</em>, and an <strong>Edit Specs</strong> button.
+          </p>
+          <div class="callout">
+            <strong>Actual UI Behavior (<code>window.prompt()</code>):</strong> Clicking <strong>Edit Specs</strong> does <em>not</em> open an HTML modal — it triggers two sequential native browser <code>window.prompt()</code> dialogs: first to edit <strong>Capacity</strong> (<code>sys.capacity</code>), and second to edit <strong>Max Height / Span</strong> (<code>sys.maxHeight</code>), then persists via <code>store.saveMechanicalSystem(sys)</code>. Changes immediately update the 8-system grid on <code>front/index.html</code> and system options across <code>catalog.html</code> and <code>product.html</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 9 (TAB 6: PROMOTIONS & GROUPS) ================= -->
+      <section class="guide-page" id="page-9" data-page="9" data-title="Admin Tab 6: Promotions &amp; Groups (promotions)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 09 • Admin Tab 6 of 12</span>
+          <span class="code-pill">data-tab="promotions"</span>
+          <span class="code-pill">#tab-promotions</span>
+        </div>
+        <h1>Tab 6: Promotions &amp; Groups (<code>promotions</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>Promotions &amp; Product Groups</strong>. Bundle doors into custom architectural packages and launch percentage or flat-dollar promotional campaigns with automatic best-discount calculation.
+        </p>
+
+        <div class="guide-section">
+          <h2>1. Custom Product Groups (<code>#groups-table-body</code> &amp; <code>#modal-group</code>)</h2>
+          <p>
+            Click <strong>+ New Product Group</strong> to create a targeted bundle (for example <em>Villa Renovation Package</em>):
+          </p>
+          <ul class="guide-list">
+            <li><strong>Fields</strong>: Group Name (<code>#group-name</code>, required), Description (<code>#group-description</code>), and Assign Doors checklist (<code>#group-doors-checklist</code>).</li>
+            <li><strong>Bidirectional Sync</strong>: Saving via <code>store.saveProductGroup()</code> automatically updates <code>door.groupIds</code> on every door in the catalog.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h2>2. Promotional Campaigns (<code>#promos-table-body</code> &amp; <code>#modal-promo</code>)</h2>
+          <p>
+            Click <strong>+ Create Promotion</strong> to configure a discount rule:
+          </p>
+          <ul class="guide-list">
+            <li><strong>Campaign Settings</strong>: Campaign Name (<code>#promo-name</code>, required), Discount Type (<code>Percentage Off (%)</code> or <code>Fixed Amount Off ($)</code>), Discount Value (<code>#promo-discountValue</code>, min <code>1</code>), Active Status (<code>Active Promotion</code> / <code>Paused / Inactive</code>), and optional Start/End dates (<code>#promo-startDate</code>, <code>#promo-endDate</code>; blank means permanent).</li>
+            <li><strong>Target Scope</strong>: Choose <code>Target Product Group</code> or <code>Target Door Category</code> (<code>#promo-targetType</code>), which dynamically populates <code>#promo-target-checklist</code>.</li>
+          </ul>
+          <div class="callout">
+            <strong>Pricing Precedence Rule — Non-Stackable "Highest Discount Wins":</strong> In <code>store.calculateEffectivePrice(door)</code>, if multiple active, date-valid promotions match a door (via its categories or product groups), discounts do <strong>not</strong> stack. The system evaluates every matching campaign, applies only the single highest dollar savings, and floors the effective price at <code>$0.00</code>. Storefront cards, <code>product.html</code>, and <code>catalog.html?promo=active</code> update live with strikethrough prices and discount badges.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 10 (TAB 7: COMPLETED PROJECTS) ================= -->
+      <section class="guide-page" id="page-10" data-page="10" data-title="Admin Tab 7: Completed Projects (projects)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 10 • Admin Tab 7 of 12</span>
+          <span class="code-pill">data-tab="projects"</span>
+          <span class="code-pill">#tab-projects</span>
+        </div>
+        <h1>Tab 7: Completed Projects (<code>projects</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>Completed Case Studies</strong> (sidebar: <strong>Completed Projects</strong>). Curate real architectural installations, partner studios, installed mechanical systems, and client endorsements shown on the showroom homepage.
+        </p>
+
+        <div class="guide-section">
+          <h2>Case Studies Table &amp; Modal (<code>#modal-project</code>)</h2>
+          <ul class="guide-list">
+            <li><strong>Table (<code>#projects-table-body</code>)</strong>: Displays project thumbnail, Project Title, Architect Studio, Location, Client Typology, installed Systems, Client Endorsement quote, and <code>Edit</code> / <code>Delete</code> (with <code>confirm()</code>) actions.</li>
+            <li><strong><code>+ Add Case Study</code> / Editor Fields</strong>:
+              <ul>
+                <li><strong>Required</strong>: Project Title (<code>#project-title</code>), Architect Studio / Practice (<code>#project-architectStudio</code>), Project Location (<code>#project-location</code>), Primary High-Resolution Image URL (<code>#project-imageUrl</code>), and Client / Architect Pull Quote (<code>#project-clientQuote</code>).</li>
+                <li><strong>Optional / Select</strong>: Client Typology (<code>Architect</code>, <code>Designer</code>, <code>Contractor</code>, <code>Homeowner</code>), Scale / Openings Metric (<code>#project-scale</code>), Endorsement Author Title (<code>#project-clientName</code>), and Installed Mechanical Systems multi-checkboxes (<code>#project-systems-checklist</code>).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h2>Storefront Effect</h2>
+          <p>
+            Every saved project writes to <code>dg_store_v4.projects</code> and renders immediately into the <code>#projects-stack</code> section on <code>front/index.html</code> (provided the <code>projects</code> section is enabled in <em>Homepage Sections</em>).
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 11 (TAB 8: ORDER REQUESTS) ================= -->
+      <section class="guide-page" id="page-11" data-page="11" data-title="Admin Tab 8: Order Requests &amp; Deal Pipeline (inquiries)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 11 • Admin Tab 8 of 12</span>
+          <span class="code-pill">data-tab="inquiries"</span>
+          <span class="code-pill">#tab-inquiries</span>
+        </div>
+        <h1>Tab 8: Order Requests (<code>inquiries</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>Order Requests &amp; Deal Pipeline</strong> (sidebar: <strong>Order Requests</strong>). Manage every incoming quote and product order from initial capture through closing.
+        </p>
+
+        <div class="guide-section">
+          <h2>Pipeline KPIs, Stage Filters &amp; Search</h2>
+          <ul class="guide-list">
+            <li><strong>4 Pipeline KPI Cards</strong>: <em>New Requests</em> (<code>#pipe-kpi-new</code>), <em>In Active Pipeline</em> (<code>#pipe-kpi-active</code>: <code>contacted</code> + <code>quoted</code> + <code>negotiation</code>), <em>Open Pipeline Value</em> (<code>#pipe-kpi-open-val</code> excluding <code>won</code>/<code>lost</code>), and <em>Closed Won Revenue</em> (<code>#pipe-kpi-won-val</code> with won deal count).</li>
+            <li><strong>Stage Filter Pills (<code>#pipeline-stage-filters</code>)</strong>: Filter by <code>All Requests</code> or any of the 6 pipeline stages: <code>new</code> (<em>New Request</em>), <code>contacted</code> (<em>Contacted</em>), <code>quoted</code> (<em>Quote Sent</em>), <code>negotiation</code> (<em>Negotiation</em>), <code>won</code> (<em>Deal Won ✓</em>), and <code>lost</code> (<em>Closed Lost</em>).</li>
+            <li><strong>Search (<code>#pipeline-search-input</code>)</strong>: Filters live by Order/Inquiry ID (<code>ORD-</code> / <code>INQ-</code>), customer name, email, phone, location, or item SKU/door name.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h2>Inline Row Actions &amp; Deal Dossier Modal (<code>#modal-inquiry</code>)</h2>
+          <div class="card-grid">
+            <div class="info-card">
+              <div class="info-card-title">Fast Table Controls</div>
+              <p>Use the inline <code>&lt;select class="pipeline-select"&gt;</code> in any row to advance a lead's stage immediately, click <code>✓ Win</code> to mark a deal won in one click, click <code>Manage Deal</code> to open the full dossier, or click <code>✕</code> to delete.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Full Dossier (<code>#modal-inquiry</code>)</div>
+              <p>Shows clickable <code>tel:</code>/<code>mailto:</code> links, submission source &amp; <code>additionalInfo</code> (captured product configuration or spec list metadata), configured door items, customer notes, editable stage (<code>#dossier-stage-select</code>), deal value (<code>#dossier-deal-value</code>), internal sales notes (<code>#dossier-admin-notes</code>), and full timestamped <code>stageHistory</code>. Save with <strong>Save Pipeline Update</strong> or <strong>✓ Close Deal (Mark Won)</strong>.</p>
+            </div>
+          </div>
+          <p style="margin-top: 12px;">
+            <strong>Sidebar &amp; Dashboard Sync:</strong> Changing an inquiry's status away from <code>new</code> automatically decrements the sidebar badge (<code>#badge-inquiries-count</code>) and Overview <em>Pending Inquiries</em> KPI.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 12 (TAB 9: HEADER NAVIGATION) ================= -->
+      <section class="guide-page" id="page-12" data-page="12" data-title="Admin Tab 9: Header Navigation Builder (header-nav)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 12 • Admin Tab 9 of 12</span>
+          <span class="code-pill">data-tab="header-nav"</span>
+          <span class="code-pill">#tab-header-nav</span>
+        </div>
+        <h1>Tab 9: Header Navigation (<code>header-nav</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>Header Navigation Builder</strong> (sidebar: <strong>Header Navigation</strong>). Customize the top-level menu links and dropdown sub-items rendered across every storefront page by <code>front/js/site-header.js</code>.
+        </p>
+
+        <div class="guide-section">
+          <h2>Editing Top-Level Links &amp; Dropdown Sub-Items</h2>
+          <ul class="guide-list">
+            <li><strong><code>+ Add Top Menu Item</code></strong>: Appends a new <code>.nav-editor-card</code> with inputs for <em>Menu Label</em>, <em>Target Link (URL)</em> (e.g., <code>catalog.html</code>, <code>catalog.html?category=interior-doors</code>, or <code>page.html?slug=about-us</code>), a <em>Visible</em> checkbox, reorder arrows (<code>↑</code> / <code>↓</code>), <code>+ Sub-item</code>, and <code>✕</code> delete.</li>
+            <li><strong>Dropdown Sub-Items (<code>.nav-sub-row</code>)</strong>: Each top-level menu item can hold nested child links with their own label, target URL, <em>Show</em> visibility checkbox, and <code>✕</code> remove button. Any top item with at least one visible sub-item renders as an interactive dropdown on desktop and an expandable accordion in the mobile menu drawer.</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <strong>Staged Draft Behavior — Click <code>Save Header Menu</code>:</strong> Edits made inside <code>#admin-header-nav-list</code> update an in-memory <code>headerNavDraft</code> array. Your changes are <strong>not</strong> written to <code>dg_store_v4.settings.headerNav</code> until you click <strong>Save Header Menu</strong> (which normalizes <code>sortOrder</code> and dispatches live updates to all open storefront pages).
+        </div>
+      </section>
+
+      <!-- ================= PAGE 13 (TAB 10: STATIC PAGES) ================= -->
+      <section class="guide-page" id="page-13" data-page="13" data-title="Admin Tab 10: Static Pages &amp; Rich-Text Editor (pages)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 13 • Admin Tab 10 of 12</span>
+          <span class="code-pill">data-tab="pages"</span>
+          <span class="code-pill">#tab-pages</span>
+        </div>
+        <h1>Tab 10: Static Pages (<code>pages</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>Static Pages &amp; Rich Content</strong> (sidebar: <strong>Static Pages</strong>). Create and maintain informational CMS pages—such as <em>About Us</em>, <em>Installation</em>, <em>Delivery</em>, and <em>Measurements</em>—served at <code>front/page.html?slug=&lt;slug&gt;</code>.
+        </p>
+
+        <div class="guide-section">
+          <h2>Pages Table &amp; Editor Modal (<code>#modal-page-editor</code>)</h2>
+          <ul class="guide-list">
+            <li><strong>Table (<code>#pages-table-body</code>)</strong>: Lists Page Title, URL Slug (<code>page.html?slug=...</code>), Subtitle, Contact Block (<code>Shown</code>/<code>Hidden</code>), Status (<code>Published</code>/<code>Hidden</code>), and buttons for <code>Edit Content</code>, <code>Preview ↗</code> (opens <code>../front/page.html?slug=...</code>), and <code>Delete</code>.</li>
+            <li><strong><code>+ Create New Page</code> / Modal Fields</strong>: Page Title (<code>#page-edit-title</code>, required), URL Slug (<code>#page-edit-slug</code>, required — auto-slugifies from title if cleared), Top Subtitle / Eyebrow (<code>#page-edit-subtitle</code>), Optional Banner Image URL (<code>#page-edit-heroImage</code>), Show Direct Phone &amp; Showroom Block (<code>#page-edit-showContact</code>: <code>true</code>/<code>false</code>), and Page Status (<code>#page-edit-isActive</code>: <code>Published</code> vs. <code>Hidden / Draft</code>).</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h2>Rich-Text Editor (Quill 1.3.7) &amp; Offline Fallback</h2>
+          <p>
+            The content body uses <strong>Quill 1.3.7</strong> (<code>theme: 'snow'</code>) in <code>#page-quill-editor</code> with formatting tools for Headings (H1–H3, Normal), bold, italic, underline, strikethrough, ordered/bullet lists, blockquotes, links, text alignment, and clear formatting. If Quill cannot load (for example offline), the admin panel automatically falls back to <code>#page-fallback-textarea</code> so you can still edit HTML directly.
+          </p>
+          <p>
+            <strong>Storefront Rendering &amp; Security:</strong> Saving updates <code>dg_store_v4.pages</code>. On <code>front/page.html?slug=...</code>, <code>sanitizePageHtml()</code> strips unsafe tags (<code>&lt;script&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;embed&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;style&gt;</code>), inline <code>on*</code> handlers, and <code>javascript:</code> links. Setting a page to <code>Hidden / Draft</code> causes <code>front/page.html</code> to display <em>Page Not Found</em>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 14 (TAB 11: HOMEPAGE SECTIONS) ================= -->
+      <section class="guide-page" id="page-14" data-page="14" data-title="Admin Tab 11: Homepage Sections (homepage-sections)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 14 • Admin Tab 11 of 12</span>
+          <span class="code-pill">data-tab="homepage-sections"</span>
+          <span class="code-pill">#tab-homepage-sections</span>
+        </div>
+        <h1>Tab 11: Homepage Sections (<code>homepage-sections</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>Homepage Sections (Password Protected)</strong> (sidebar: <strong>Homepage Sections</strong>, static badge <code>5</code>). Rename homepage showcase headings and toggle section visibility with mandatory admin password confirmation.
+        </p>
+
+        <div class="guide-section">
+          <h2>The 5 Managed Homepage Sections</h2>
+          <div class="table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Section Key</th>
+                  <th>Admin Label</th>
+                  <th>Default Homepage Heading</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>categories</code></td>
+                  <td>Product Categories Showcase</td>
+                  <td><code>Product Categories</code> (<code>#sec-categories-title</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>newArrivals</code></td>
+                  <td>New Models Carousel</td>
+                  <td><code>New Models</code> (<code>#sec-arrivals-title</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>bestSellers</code></td>
+                  <td>Category Best Sellers Carousel</td>
+                  <td><code>Category Best Sellers</code> (<code>#sec-bestsellers-title</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>mechanicalSystems</code></td>
+                  <td>8 Mechanical Door Systems</td>
+                  <td><code>8 Mechanical Door Systems</code> (<code>#sec-systems-title</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>projects</code></td>
+                  <td>Completed Projects &amp; Feedback</td>
+                  <td><code>Completed Projects</code> (<code>#sec-projects-title</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <em>Note:</em> While <code>shared/js/seed-data.js</code> also defines config entries for <code>testimonials</code> and <code>inquiry</code> in <code>sectionConfigs</code>, Tab 11 manages these 5 primary showcase sections (which are the 5 sections actively hidden/shown by <code>front/js/main.js</code>).
+          </p>
+        </div>
+
+        <div class="guide-section">
+          <h2>Title Saves vs. Password-Verified Visibility Toggles</h2>
+          <ul class="guide-list">
+            <li><strong>Display Title (<code>Save Title</code>)</strong>: Edit the text input (<code>#hp-sec-title-&lt;key&gt;</code>) and click <strong>Save Title</strong> to update <code>settings.sectionConfigs[key].title</code> immediately without a password prompt.</li>
+            <li><strong>Visibility Toggle (<code>#modal-section-password</code>)</strong>: Clicking any <code>.dg-toggle-switch</code> checkbox immediately reverts the switch visually and opens <strong>Verify Admin Password</strong> (<code>#section-password-form</code>). Enter your active admin password (<code>#section-pw-input</code>) and click <strong>Confirm Change</strong>. Verified via <code>store.verifyCurrentAdminPassword()</code>, the change updates <code>enabled</code> in <code>dg_store_v4.settings.sectionConfigs</code> and immediately shows or hides the section on <code>front/index.html</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 15 (TAB 12: SETTINGS & ACCOUNT) ================= -->
+      <section class="guide-page" id="page-15" data-page="15" data-title="Admin Tab 12: Settings &amp; Account (settings)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 15 • Admin Tab 12 of 12</span>
+          <span class="code-pill">data-tab="settings"</span>
+          <span class="code-pill">#tab-settings</span>
+        </div>
+        <h1>Tab 12: Settings &amp; Account (<code>settings</code>)</h1>
+        <p class="page-lead">
+          Topbar title: <strong>Showroom Settings &amp; Security</strong> (sidebar: <strong>Settings &amp; Account</strong>). Configure global branding, rotating hero banners, admin password security, and full database JSON export or reset.
+        </p>
+
+        <div class="guide-section">
+          <h2>1. Brand Identity, Contacts &amp; Rotating Hero Banners</h2>
+          <ul class="guide-list">
+            <li><strong>Brand Identity &amp; Global Contacts</strong>: Edit Company Brand Name (<code>#setting-companyName</code>), Tagline (<code>#setting-tagline</code>), Direct Trade Phone (<code>#setting-phone</code>), Trade Specification Email (<code>#setting-email</code>), Brand Logo URL (<code>#setting-logoUrl</code>) or <strong>Upload Logo</strong> (reads image as DataURL), and Certifications text (<code>#setting-certifications</code>). Updates headers, footers, and the admin sidebar logo across the site.</li>
+            <li><strong>Rotating Hero Banners (3 Slides)</strong>: Set Rotation Speed in milliseconds (<code>#setting-heroAutoplayMs</code>, min <code>2000</code>, default <code>5000</code>) and edit all 3 slides (Badge, Background Image URL, Headline, Subheadline, Primary CTA Text &amp; Link). Clicking <strong>Save All Settings</strong> persists <code>heroBanners</code> and also mirrors Slide 1 into <code>settings.hero</code>.</li>
+            <li><strong>Homepage Sections Notice</strong>: Includes a quick button (<code>Open Homepage Sections →</code>) jumping straight to Tab 11 for password-protected section visibility toggles.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h2>2. Admin Security &amp; System Recovery</h2>
+          <div class="card-grid">
+            <div class="info-card">
+              <div class="info-card-title">Password Update (<code>updateAdminPassword()</code>)</div>
+              <p>Enter Current Password (<code>#pw-current</code>), New Password (<code>#pw-new</code>, minimum 4 characters), and Confirm New Password (<code>#pw-confirm</code>), then click <strong>Update Admin Password</strong>. Updates <code>passwordHash</code> on your account in <code>dg_store_v4.admins</code>. System rules prevent deleting the last active admin account.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Backup &amp; Seed Reset</div>
+              <p><strong>Export Database JSON</strong> downloads a timestamped backup file (<code>doors_gallery_database_YYYY-MM-DD.json</code>). <strong>Reset Store to Initial Seed</strong> prompts for <code>confirm()</code>, restores <code>INITIAL_SEED_DATA</code> from <code>shared/js/seed-data.js</code> into <code>dg_store_v4</code>, and clears <code>dg_spec_list_v4</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 16 (PRODUCT & DATA ARCHITECTURE) ================= -->
+      <section class="guide-page" id="page-16" data-page="16" data-title="Product &amp; Data Architecture (Entity Model)" hidden>
+        <div class="page-eyebrow">
+          <span class="eyebrow-badge">Page 16 • Data &amp; Product Architecture</span>
+          <span class="code-pill">dg_store_v4.doors[]</span>
+          <span class="code-pill">shared/js/store.js</span>
+          <span class="code-pill">shared/js/seed-data.js</span>
+        </div>
+        <h1>Product &amp; Data Architecture: How Everything Connects</h1>
+        <p class="page-lead">
+          A complete breakdown of what a <strong>Product</strong> is in Doors Gallery, every field stored on a product item, and how each product connects to Catalogs, Categories, Brands, Mechanical Systems, Product Groups, Promotions, Completed Projects, and Customer Quote Requests.
+        </p>
+
+        <div class="guide-section">
+          <h2>1. What Is a Product Item?</h2>
+          <p>
+            In Doors Gallery, every sellable item displayed in the showroom — whether it is a <strong>Modern LV interior door</strong> (<code>LV-04</code>, <code>LV-18</code>), a <strong>Flat Panel door</strong> (<code>LV-Golden Oak</code>), a <strong>Custom YL door</strong> (<code>YL-A-D</code>), a <strong>Frameless FL door</strong> (<code>FL-1</code>–<code>FL-4</code>), a <strong>Custom Closet Door</strong> (<code>CL-SLIDE</code>, <code>CL-FOLD</code>), a <strong>Hardware accessory</strong> (<code>HW-HDL-01</code>), or an <strong>Exterior Door</strong> (<code>EXT-MOD-01</code>) — is stored as a single unified <strong>Product record</strong> inside the <code>doors[]</code> array of <code>dg_store_v4</code>.
+          </p>
+          <p>
+            Rather than duplicating product details across pages, the platform stores each product once and links it by ID to Brands, Categories, Mechanical Systems, and Groups. Updating one product in <strong>Tab 2 (Doors &amp; Specs)</strong> automatically updates every homepage carousel, catalog filter view, brand profile page, and product detail configurator across the site.
+          </p>
+        </div>
+
+        <div class="guide-section">
+          <h2>2. Relational Architecture: How a Product Connects to the Platform</h2>
+          <div class="arch-diagram" aria-label="Product Relational Architecture Diagram">
+            <div class="arch-hub">
+              <div class="arch-hub-title">Product Record — <code>doors[]</code></div>
+              <div class="arch-hub-sub">
+                Core entity identified by <code>id</code>, <code>sku</code>, and URL <code>slug</code> (opens at <code>front/product.html?slug=&lt;slug&gt;</code>)
+              </div>
+            </div>
+
+            <div class="arch-connectors">
+              <div class="arch-node is-gold">
+                <span class="arch-node-rel">Many-to-One • brandId</span>
+                <div class="arch-node-title">Brands (<code>brands[]</code>)</div>
+                <p>Each product belongs to <strong>one Brand</strong> (e.g., <em>Doors Gallery — LV Series</em>). Powers the Brand filter in <code>catalog.html</code> and lists the product on <code>brand.html?slug=&lt;brand-slug&gt;</code>.</p>
+              </div>
+
+              <div class="arch-node is-gold">
+                <span class="arch-node-rel">Many-to-Many • categoryIds[]</span>
+                <div class="arch-node-title">Categories / Catalogs (<code>categories[]</code>)</div>
+                <p>A product can belong to <strong>one or more Categories</strong> (e.g., <em>Modern Collection</em>, <em>Frameless Collection</em>, <em>Closet Sliding</em>). Powers <code>catalog.html?category=&lt;slug&gt;</code>, Header dropdown links, and Homepage Category tabs.</p>
+              </div>
+
+              <div class="arch-node">
+                <span class="arch-node-rel">Many-to-One • mechanicalSystemId</span>
+                <div class="arch-node-title">8 Mechanical Systems (<code>mechanicalSystems[]</code>)</div>
+                <p>Links the product to its default opening typology (e.g., <code>sys-single-swing</code>, <code>sys-bypass</code>, <code>sys-bifold</code>), supplying the technical SVG diagram, load capacity, and frame type.</p>
+              </div>
+
+              <div class="arch-node">
+                <span class="arch-node-rel">Many-to-Many • groupIds[] ↔ doorIds[]</span>
+                <div class="arch-node-title">Product Groups (<code>productGroups[]</code>)</div>
+                <p>Curated collections (e.g., <em>Modern LV Full-Home Package</em>). Used to bundle products together for targeted package promotions.</p>
+              </div>
+
+              <div class="arch-node is-gold">
+                <span class="arch-node-rel">Dynamic Pricing • targetType</span>
+                <div class="arch-node-title">Promotions (<code>promotions[]</code>)</div>
+                <p>Promotions target either <strong>Categories</strong> (<code>categoryIds</code>) or <strong>Groups</strong> (<code>groupIds</code>). <code>store.calculateEffectivePrice(door)</code> computes the live discounted price automatically.</p>
+              </div>
+
+              <div class="arch-node">
+                <span class="arch-node-rel">Many-to-Many • projects[].doorIds[]</span>
+                <div class="arch-node-title">Completed Projects (<code>projects[]</code>)</div>
+                <p>Case studies reference installed door IDs and mechanical system IDs to showcase real residential and commercial installations.</p>
+              </div>
+
+              <div class="arch-node">
+                <span class="arch-node-rel">Snapshot • items[] &amp; additionalInfo</span>
+                <div class="arch-node-title">Spec List &amp; Order Requests (<code>inquiries[]</code>)</div>
+                <p>When a customer requests a quote on <code>product.html</code>, the page snapshots <code>doorId</code>, <code>sku</code>, chosen finish, dimensions, system, quantity, and price into <code>inquiries[]</code> so the Admin sees exact product context.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-flow-chain">
+            <span class="arch-flow-step">Header Nav (<code>headerNav</code>)</span>
+            <span class="arch-flow-arrow">→</span>
+            <span class="arch-flow-step">Category Slug (<code>catalog.html?category=...</code>)</span>
+            <span class="arch-flow-arrow">→</span>
+            <span class="arch-flow-step">Filtered Products (<code>categoryIds[]</code>)</span>
+            <span class="arch-flow-arrow">→</span>
+            <span class="arch-flow-step">Product Page (<code>product.html?slug=...</code>)</span>
+            <span class="arch-flow-arrow">→</span>
+            <span class="arch-flow-step">Order Request (<code>inquiries[]</code>)</span>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h2>3. Complete Product Item Field Reference (<code>doors[]</code>)</h2>
+          <p>Every product object in <code>dg_store_v4.doors[]</code> contains the following structured fields:</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Type</th>
+                  <th>Purpose &amp; Where It Appears</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>id</code></td>
+                  <td>String (Unique)</td>
+                  <td>Internal primary key (e.g., <code>door-lv04-black</code>). Referenced by Product Groups, Projects, Spec List, and Order Requests.</td>
+                </tr>
+                <tr>
+                  <td><code>name</code></td>
+                  <td>String (Required)</td>
+                  <td>Customer-facing model title (e.g., <em>LV-04 Black Matt with Black Glass</em>) shown on cards, catalog, and product page heading.</td>
+                </tr>
+                <tr>
+                  <td><code>slug</code></td>
+                  <td>String (URL key)</td>
+                  <td>URL-safe identifier auto-generated from <code>name</code> (e.g., <code>lv-04-black-matt-black-glass</code>) used in <code>product.html?slug=...</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>sku</code></td>
+                  <td>String</td>
+                  <td>Stock-Keeping Unit code (e.g., <code>LV-04-BM</code>, <code>FL-1</code>, <code>CL-SLIDE</code>) displayed on cards, searchable in Admin &amp; Catalog, and attached to orders.</td>
+                </tr>
+                <tr>
+                  <td><code>basePrice</code></td>
+                  <td>Number (USD)</td>
+                  <td>Starting unit price before promotions or configurator add-ons (height, frame kit, double-leaf options).</td>
+                </tr>
+                <tr>
+                  <td><code>brandId</code></td>
+                  <td>String (FK)</td>
+                  <td>Links to one <code>brands[].id</code>. Connects the product to its manufacturer/series page (<code>brand.html</code>) and Brand filter.</td>
+                </tr>
+                <tr>
+                  <td><code>categoryIds</code></td>
+                  <td>String[] (FKs)</td>
+                  <td>Array of <code>categories[].id</code> values. Controls which Catalog categories, Homepage Category Best Seller tabs, and Category Promotions include this product.</td>
+                </tr>
+                <tr>
+                  <td><code>mechanicalSystemId</code></td>
+                  <td>String (FK)</td>
+                  <td>Links to one of the 8 entries in <code>mechanicalSystems[]</code>. Sets the default opening system and architectural CAD SVG on <code>product.html</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>groupIds</code></td>
+                  <td>String[] (FKs)</td>
+                  <td>Array of <code>productGroups[].id</code> values. Connects the product to curated packages and group-level promotional discounts.</td>
+                </tr>
+                <tr>
+                  <td><code>tags</code></td>
+                  <td>String[]</td>
+                  <td>Merchandising flags: <code>"New Arrival"</code> puts the door in the Homepage <em>New Models</em> carousel; <code>"Best Seller"</code> puts it in <em>Category Best Sellers</em>.</td>
+                </tr>
+                <tr>
+                  <td><code>isActive</code></td>
+                  <td>Boolean</td>
+                  <td>Visibility switch. When <code>false</code>, the product stays saved in Admin but is hidden from the public storefront and catalog.</td>
+                </tr>
+                <tr>
+                  <td><code>shortDescription</code></td>
+                  <td>String</td>
+                  <td>Marketing &amp; full-set summary displayed on catalog cards and below the title on <code>product.html</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>images</code></td>
+                  <td>Array of Objects</td>
+                  <td>Multi-image gallery: each entry has <code>{ url, caption, isPrimary }</code>. The item with <code>isPrimary: true</code> becomes the card cover photo; all images populate the product thumbnail gallery.</td>
+                </tr>
+                <tr>
+                  <td><code>specs</code></td>
+                  <td>Nested Object</td>
+                  <td>Technical specification sheet displayed on <code>product.html</code>: <code>acoustic</code>, <code>maxHeight</code>, <code>frame</code>, <code>latches</code>, <code>coreMaterial</code>, <code>finishes[]</code> (drives finish selector swatches), <code>fireRating</code>, and <code>leadTime</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h2>4. Key Architectural Rules Admins Should Know</h2>
+          <div class="card-grid">
+            <div class="info-card">
+              <div class="info-card-title">Live Pricing Formula</div>
+              <p>A product's displayed price is never hard-coded as a discounted number. <code>store.calculateEffectivePrice(door)</code> starts from <code>basePrice</code>, checks all active <code>promotions[]</code> matching the product's <code>categoryIds</code> or <code>groupIds</code>, and applies the best active discount automatically.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Safe Deletion &amp; Data Integrity</div>
+              <p>Deleting a <strong>Brand</strong> (<code>deleteBrand</code>) lets you reassign its products to another brand (or safely sets <code>isActive: false</code>). Deleting a <strong>Category</strong> (<code>deleteCategory</code>) reassigns or removes that category ID from products without deleting the products themselves.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Header-to-Catalog Mapping</div>
+              <p>Header dropdown links (managed in <strong>Tab 9: Header Navigation</strong>) point to <code>catalog.html?category=&lt;slug&gt;</code>. When clicked, <code>catalog.js</code> resolves the category slug to its <code>category.id</code> and filters <code>doors[]</code> where <code>categoryIds.includes(id)</code>.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Zero-Drift Cross-Tab Sync</div>
+              <p>Every mutation in <code>store.js</code> writes to <code>localStorage['dg_store_v4']</code> and fires <code>porta-store-updated</code>. Open storefront tabs listen to the browser <code>storage</code> event and re-render product grids, pricing, and navigation automatically.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Quick Prev / Next Footer Bar -->
+      <div class="guide-bottom-nav">
+        <button type="button" class="page-nav-btn" id="btn-prev-bottom" disabled aria-disabled="true">← Previous Page</button>
+        <div style="text-align:center;">
+          <div class="page-readout" id="page-readout-bottom">Page 1 of 16</div>
+          <div class="keyboard-hint">Tip: Use ← / → arrow keys or TOC chapters to navigate</div>
+        </div>
+        <button type="button" class="page-nav-btn" id="btn-next-bottom">Next Page →</button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/how-this-works.js"></script>
+</body>
+</html>

@@ -6,6 +6,7 @@
 
 import { store } from '../../shared/js/store.js';
 import { Utils } from '../../shared/js/utils.js';
+import { validateTwoWordFullName } from './site-header.js';
 
 const HEIGHT_OPTIONS = [
   { id: '80', label: '80"', note: '80" Standard', addPrice: 0 },
@@ -62,46 +63,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-window.toggleMobileMenu = function(forceState) {
-  const drawer = document.getElementById('mobile-nav-drawer');
-  const icon = document.getElementById('mobile-menu-icon');
-  if (!drawer) return;
-  const shouldOpen = forceState !== undefined ? forceState : drawer.classList.contains('hidden');
-  drawer.classList.toggle('hidden', !shouldOpen);
-  if (icon) icon.textContent = shouldOpen ? 'close' : 'menu';
-};
-
 function syncHeaderAndCategories() {
   const settings = store.getSettings();
-  const logo = document.getElementById('header-logo-img');
-  if (logo && settings.logoUrl) logo.src = settings.logoUrl;
-  const title = document.getElementById('header-brand-title');
-  if (title && settings.companyName) title.textContent = settings.companyName;
-  const phone = document.getElementById('header-phone');
-  if (phone && settings.phone) {
-    phone.textContent = settings.phone;
-    phone.href = `tel:${settings.phone.replace(/[^0-9+]/g, '')}`;
-  }
   const copy = document.getElementById('footer-copyright');
   if (copy && settings.copyright) copy.textContent = settings.copyright;
-
-  const categories = store.getCategories().filter(c => c.isActive !== false);
-  const bar = document.getElementById('header-category-bar');
-  if (bar) {
-    bar.innerHTML = `
-      <div class="flex items-center gap-5 shrink-0">
-        <a href="catalog.html" class="font-label text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ink font-semibold hover:text-gold-dark whitespace-nowrap">All Doors</a>
-        ${categories.map(cat => `
-          <a href="catalog.html?category=${encodeURIComponent(cat.slug)}" class="font-label text-[10px] sm:text-[11px] uppercase tracking-[0.13em] text-on-surface-variant hover:text-gold-dark whitespace-nowrap transition-colors">
-            ${Utils.escapeHtml(cat.name)}
-          </a>
-        `).join('')}
-      </div>
-      <a href="catalog.html?promo=active" class="font-label text-[10px] uppercase tracking-[0.15em] text-gold-dark font-semibold hover:underline whitespace-nowrap shrink-0">
-        ★ Promotional Offers
-      </a>
-    `;
-  }
 }
 
 /* ================= LOAD PRODUCT ================= */
@@ -483,33 +448,58 @@ window.submitProductQuoteOrder = function(e) {
   e.preventDefault();
   const item = buildCurrentConfiguredItem();
 
-  const contactName = document.getElementById('qo-name').value.trim();
-  const contactPhone = document.getElementById('qo-phone').value.trim();
-  const contactEmail = document.getElementById('qo-email').value.trim();
-  const clientRole = document.getElementById('qo-role').value;
-  const deliveryMethod = document.getElementById('qo-delivery-method').value;
-  const projectLocation = document.getElementById('qo-location').value.trim();
-  const customNotes = document.getElementById('qo-notes').value.trim();
+  const nameEl = document.getElementById('qo-name');
+  const phoneEl = document.getElementById('qo-phone');
+  const emailEl = document.getElementById('qo-email');
+  const nameErr = document.getElementById('qo-name-error');
+  const formErr = document.getElementById('qo-form-error');
+
+  const contactName = (nameEl?.value || '').trim();
+  const contactPhone = (phoneEl?.value || '').trim();
+  const contactEmail = (emailEl?.value || '').trim();
+
+  nameErr?.classList.add('hidden');
+  formErr?.classList.add('hidden');
+
+  if (!validateTwoWordFullName(contactName)) {
+    nameErr?.classList.remove('hidden');
+    nameEl?.focus();
+    return;
+  }
+
+  if (!contactPhone || !contactEmail || !contactEmail.includes('@')) {
+    if (formErr) {
+      formErr.textContent = 'Please provide a valid phone number and email address.';
+      formErr.classList.remove('hidden');
+    }
+    return;
+  }
 
   const savedOrder = store.submitInquiry({
     requestType: 'product_order',
-    source: 'Product Page Quote',
+    sourcePage: 'Product Detail Page',
     contactName,
     contactPhone,
     contactEmail,
-    clientRole,
-    deliveryMethod,
-    projectLocation,
-    projectType: `${clientRole} • ${deliveryMethod}`,
-    openingsCount: `${item.quantity} Configured Door(s)`,
     finishPreference: item.finish,
     systemsInterest: [item.systemName],
     items: [item],
     totalEstimate: item.lineTotal,
     dealValue: item.lineTotal,
-    notes: customNotes
-      ? `${customNotes} | Config: ${item.configSummary}`
-      : `Configured Order Request: ${item.configSummary}`
+    additionalInfo: {
+      source: 'Product Detail Page (product.html)',
+      selectedProduct: `${item.name} (SKU: ${item.sku})`,
+      configuration: item.configSummary,
+      dimensions: item.dimensions,
+      finish: item.finish,
+      system: item.systemName,
+      frameOption: item.frameOption,
+      handing: item.handing,
+      quantity: item.quantity,
+      estimatedUnitPrice: item.effectivePrice,
+      estimatedTotal: item.lineTotal
+    },
+    notes: `Configured Product: ${item.name} (${item.sku}) — ${item.configSummary}`
   });
 
   document.getElementById('product-quote-form').classList.add('hidden');

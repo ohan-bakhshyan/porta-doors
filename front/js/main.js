@@ -10,8 +10,8 @@
 
 import { store } from '../../shared/js/store.js';
 import { Utils } from '../../shared/js/utils.js';
+import { validateTwoWordFullName } from './site-header.js';
 
-let currentAttachedFileName = '';
 let currentBannerIndex = 0;
 let heroIntervalId = null;
 
@@ -41,7 +41,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function renderAllSections() {
   renderHeaderAndFooter();
-  renderCategoryMenus();
   renderHeroBanners();
   renderCategoriesShowcase();
   renderNewArrivals();
@@ -54,21 +53,7 @@ function renderAllSections() {
   renderSpecDrawer();
 }
 
-/* ================= A. HEADER, MOBILE MENU & CATEGORY BAR ================= */
-window.toggleMobileMenu = function(forceState) {
-  const drawer = document.getElementById('mobile-nav-drawer');
-  const icon = document.getElementById('mobile-menu-icon');
-  if (!drawer) return;
-  const shouldOpen = forceState !== undefined ? forceState : drawer.classList.contains('hidden');
-  if (shouldOpen) {
-    drawer.classList.remove('hidden');
-    if (icon) icon.textContent = 'close';
-  } else {
-    drawer.classList.add('hidden');
-    if (icon) icon.textContent = 'menu';
-  }
-};
-
+/* ================= A. FOOTER SYNC ================= */
 function renderHeaderAndFooter() {
   const settings = store.getSettings();
   const logoSrc = settings.logoUrl || '../shared/assets/logo-mark.png';
@@ -197,11 +182,15 @@ function renderHeroBanners() {
             <a href="${b.ctaLink || 'catalog.html'}" class="bg-ink text-gold-light border border-gold/50 hover:bg-gold hover:text-white font-label text-[10px] uppercase tracking-[0.16em] px-4 py-2 transition-colors">
               ${Utils.escapeHtml(b.ctaText || 'Explore Doors')}
             </a>
-            ${b.secondaryCtaText ? `
+            ${b.secondaryCtaText ? (b.secondaryCtaLink === '#quote-modal' ? `
+              <button type="button" onclick="openGlobalQuoteModal()" class="bg-white border border-hairline hover:border-gold text-ink font-label text-[10px] uppercase tracking-[0.15em] px-3.5 py-2 transition-colors">
+                ${Utils.escapeHtml(b.secondaryCtaText)}
+              </button>
+            ` : `
               <a href="${b.secondaryCtaLink || '#inquiry'}" class="bg-white border border-hairline hover:border-gold text-ink font-label text-[10px] uppercase tracking-[0.15em] px-3.5 py-2 transition-colors">
                 ${Utils.escapeHtml(b.secondaryCtaText)}
               </a>
-            ` : ''}
+            `) : ''}
           </div>
         </div>
       </div>
@@ -781,70 +770,60 @@ window.clearSpecSchedule = function() {
   store.clearSpecList();
 };
 
-/* ================= PUBLIC INQUIRY SUBMISSION ================= */
-window.togglePill = function(btn) {
-  if (btn.classList.contains('border-gold')) {
-    btn.classList.remove('bg-gold-tint', 'border-gold', 'text-ink', 'font-semibold');
-    btn.classList.add('bg-surface-low', 'border-hairline', 'text-on-surface');
-  } else {
-    btn.classList.remove('bg-surface-low', 'border-hairline', 'text-on-surface');
-    btn.classList.add('bg-gold-tint', 'border-gold', 'text-ink', 'font-semibold');
-  }
-};
-
-window.handleInqFile = function(input) {
-  const display = document.getElementById('inq-file-display');
-  if (input.files && input.files[0]) {
-    currentAttachedFileName = input.files[0].name;
-    display.textContent = `Attached: ${currentAttachedFileName} (${(input.files[0].size / 1024 / 1024).toFixed(2)} MB)`;
-    display.classList.remove('hidden');
-  }
-};
-
+/* ================= PUBLIC INQUIRY SUBMISSION (SIMPLIFIED) ================= */
 window.handlePublicInquirySubmit = function(e) {
   e.preventDefault();
 
-  const projectType = document.getElementById('inq-project-type').value;
-  const openingsCount = document.getElementById('inq-openings').value;
-  const finishPreference = document.getElementById('inq-finish').value;
-  const projectLocation = document.getElementById('inq-location').value.trim();
-  const contactName = document.getElementById('inq-name').value.trim();
-  const contactEmail = document.getElementById('inq-email').value.trim();
+  const nameEl = document.getElementById('inq-name');
+  const phoneEl = document.getElementById('inq-phone');
+  const emailEl = document.getElementById('inq-email');
+  const nameErr = document.getElementById('inq-name-error');
+  const formErr = document.getElementById('inq-form-error');
+  const successMsg = document.getElementById('inq-success-msg');
 
-  const systemsInterest = [];
-  document.querySelectorAll('#inq-systems-selection .spec-pill.border-gold').forEach(pill => {
-    systemsInterest.push(pill.textContent.trim());
-  });
+  const contactName = (nameEl?.value || '').trim();
+  const contactPhone = (phoneEl?.value || '').trim();
+  const contactEmail = (emailEl?.value || '').trim();
+
+  nameErr?.classList.add('hidden');
+  formErr?.classList.add('hidden');
+  successMsg?.classList.add('hidden');
+
+  if (!validateTwoWordFullName(contactName)) {
+    nameErr?.classList.remove('hidden');
+    nameEl?.focus();
+    return;
+  }
+
+  if (!contactPhone || !contactEmail || !contactEmail.includes('@')) {
+    if (formErr) {
+      formErr.textContent = 'Please provide a valid phone number and email address.';
+      formErr.classList.remove('hidden');
+    }
+    return;
+  }
 
   const items = store.getSpecList();
 
   store.submitInquiry({
+    requestType: 'homepage_quote',
+    sourcePage: 'Homepage Quote Section',
     contactName,
+    contactPhone,
     contactEmail,
-    projectLocation,
-    projectType,
-    openingsCount,
-    finishPreference,
-    systemsInterest,
-    fileName: currentAttachedFileName || null,
     items,
-    notes: `Submitted with ${items.length} door model(s) in schedule.`
+    additionalInfo: {
+      source: 'Homepage Quote Form (#inquiry)',
+      specListCount: items.length
+    },
+    notes: items.length > 0 ? `Submitted with ${items.length} door model(s) in Spec List.` : ''
   });
 
-  const successMsg = document.getElementById('inq-success-msg');
   if (successMsg) successMsg.classList.remove('hidden');
-
   triggerToast('Quote Request Submitted');
 
   e.target.reset();
-  currentAttachedFileName = '';
-  document.getElementById('inq-file-display')?.classList.add('hidden');
-  document.querySelectorAll('#inq-systems-selection .spec-pill').forEach(pill => {
-    pill.classList.remove('bg-gold-tint', 'border-gold', 'text-ink', 'font-semibold');
-    pill.classList.add('bg-surface-low', 'border-hairline', 'text-on-surface');
-  });
-
-  store.clearSpecList();
+  if (items.length > 0) store.clearSpecList();
 };
 
 function triggerToast(message) {

@@ -6,8 +6,8 @@
 import { INITIAL_SEED_DATA } from './seed-data.js';
 import { Utils } from './utils.js';
 
-const STORAGE_KEY = 'dg_store_v3';
-const SPEC_LIST_KEY = 'dg_spec_list_v3';
+const STORAGE_KEY = 'dg_store_v4';
+const SPEC_LIST_KEY = 'dg_spec_list_v4';
 const ADMIN_SESSION_KEY = 'porta_admin_session';
 
 class Store {
@@ -37,6 +37,12 @@ class Store {
           const parsed = JSON.parse(raw);
           // Ensure schema integrity
           if (parsed.doors && parsed.brands && parsed.categories && parsed.admins) {
+            if (!parsed.pages) {
+              parsed.pages = JSON.parse(JSON.stringify(INITIAL_SEED_DATA.pages));
+            }
+            if (parsed.settings && !parsed.settings.headerNav) {
+              parsed.settings.headerNav = JSON.parse(JSON.stringify(INITIAL_SEED_DATA.settings.headerNav));
+            }
             return parsed;
           }
         }
@@ -154,6 +160,25 @@ class Store {
     return { success: true };
   }
 
+  verifyCurrentAdminPassword(password) {
+    if (!password) {
+      return { success: false, error: 'Please enter your admin password.' };
+    }
+    const session = this.getCurrentSession();
+    const admins = this.data.admins || [];
+    const currentAdmin = session
+      ? admins.find(a => a.id === session.adminId && a.isActive !== false)
+      : admins.find(a => a.isActive !== false);
+
+    if (!currentAdmin) {
+      return { success: false, error: 'Active admin account not found.' };
+    }
+    if (currentAdmin.passwordHash === password) {
+      return { success: true };
+    }
+    return { success: false, error: 'Incorrect password. Section visibility was not changed.' };
+  }
+
   deleteAdmin(adminId) {
     const admins = this.data.admins || [];
     const activeAdmins = admins.filter(a => a.isActive !== false);
@@ -177,6 +202,94 @@ class Store {
     this.data.settings = { ...this.data.settings, ...newSettings };
     this.saveToStorage();
     return this.data.settings;
+  }
+
+  /* ================= 2B. HEADER NAVIGATION & STATIC PAGES ================= */
+
+  getHeaderNav() {
+    const nav = this.data.settings?.headerNav || INITIAL_SEED_DATA.settings.headerNav || [];
+    return [...nav]
+      .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))
+      .map(item => ({
+        ...item,
+        children: [...(item.children || [])].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))
+      }));
+  }
+
+  saveHeaderNav(headerNav) {
+    const normalized = (headerNav || []).map((item, idx) => ({
+      id: item.id || Utils.generateId('nav'),
+      label: (item.label || '').trim() || 'Menu Item',
+      href: (item.href || '#').trim(),
+      sortOrder: idx + 1,
+      visible: item.visible !== false,
+      children: (item.children || []).map((child, cIdx) => ({
+        id: child.id || Utils.generateId('subnav'),
+        label: (child.label || '').trim() || 'Sub Item',
+        href: (child.href || '#').trim(),
+        sortOrder: cIdx + 1,
+        visible: child.visible !== false
+      }))
+    }));
+    this.data.settings = { ...this.data.settings, headerNav: normalized };
+    this.saveToStorage();
+    return normalized;
+  }
+
+  getPages() {
+    return this.data.pages || INITIAL_SEED_DATA.pages || [];
+  }
+
+  getPageBySlug(slug) {
+    if (!slug) return null;
+    return this.getPages().find(p => p.slug === slug);
+  }
+
+  getPageById(id) {
+    return this.getPages().find(p => p.id === id);
+  }
+
+  savePage(pageData) {
+    const pages = [...this.getPages()];
+    const nowIso = new Date().toISOString();
+    if (!pageData.id) {
+      const created = {
+        id: Utils.generateId('page'),
+        slug: Utils.slugify(pageData.slug || pageData.title || 'page'),
+        title: pageData.title || 'Untitled Page',
+        subtitle: pageData.subtitle || '',
+        heroImage: pageData.heroImage || '',
+        contentHtml: pageData.contentHtml || '',
+        showContactBlock: pageData.showContactBlock !== false,
+        isActive: pageData.isActive !== false,
+        updatedAt: nowIso
+      };
+      pages.push(created);
+      this.data.pages = pages;
+      this.saveToStorage();
+      return created;
+    } else {
+      const idx = pages.findIndex(p => p.id === pageData.id);
+      const updated = {
+        ...(idx >= 0 ? pages[idx] : {}),
+        ...pageData,
+        slug: Utils.slugify(pageData.slug || pageData.title || 'page'),
+        updatedAt: nowIso
+      };
+      if (idx >= 0) {
+        pages[idx] = updated;
+      } else {
+        pages.push(updated);
+      }
+      this.data.pages = pages;
+      this.saveToStorage();
+      return updated;
+    }
+  }
+
+  deletePage(id) {
+    this.data.pages = this.getPages().filter(p => p.id !== id);
+    this.saveToStorage();
   }
 
   /* ================= 3. BRANDS MANAGEMENT ================= */

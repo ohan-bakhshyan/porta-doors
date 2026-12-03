@@ -43,24 +43,8 @@
 </head>
 <body class="bg-surface font-body text-[14px] text-on-surface antialiased">
 
-  <header class="sticky top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-hairline">
-    <div class="max-w-fhd mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2.5">
-        <img id="header-logo-img" src="../shared/assets/logo-mark.png" alt="Doors Gallery" class="h-8 sm:h-9 w-auto object-contain"/>
-        <span class="font-headline text-sm sm:text-[15px] font-semibold tracking-[0.14em] text-ink uppercase" id="header-brand-title">DOORS GALLERY</span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="index.html" class="font-label text-[11px] uppercase tracking-[0.14em] text-on-surface-variant hover:text-gold-dark">Home</a>
-        <a href="catalog.html" class="font-label text-[11px] uppercase tracking-[0.14em] text-on-surface-variant hover:text-gold-dark">Catalog</a>
-        <a href="index.html#systems" class="font-label text-[11px] uppercase tracking-[0.14em] text-on-surface-variant hover:text-gold-dark">8 Systems</a>
-      </nav>
-
-      <a href="catalog.html" class="bg-ink text-gold-light border border-gold/50 hover:bg-gold hover:text-white font-label text-[10px] uppercase tracking-[0.15em] px-3.5 py-2 transition-colors">
-        Full Catalog
-      </a>
-    </div>
-  </header>
+  <!-- ADMIN-MANAGED GLOBAL HEADER -->
+  <header id="site-header"></header>
 
   <main class="max-w-fhd mx-auto px-4 sm:px-6 py-7 sm:py-9">
     <!-- Compact Brand Banner -->
@@ -91,14 +75,12 @@
     </div>
   </footer>
 
+  <script type="module" src="js/site-header.js"></script>
   <script type="module">
     import { store } from '../shared/js/store.js';
     import { Utils } from '../shared/js/utils.js';
 
     document.addEventListener('DOMContentLoaded', () => {
-      const settings = store.getSettings();
-      if (settings.logoUrl) document.getElementById('header-logo-img').src = settings.logoUrl;
-      if (settings.companyName) document.getElementById('header-brand-title').textContent = settings.companyName;
 
       const params = new URLSearchParams(window.location.search);
       const slug = params.get('slug');

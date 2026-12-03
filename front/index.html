@@ -96,86 +96,8 @@
 </head>
 <body class="bg-surface font-body text-[14px] text-on-surface antialiased selection:bg-gold-tint selection:text-ink">
 
-  <!-- ================= A. COMPACT HEADER & BANNER CATEGORY MENU ================= -->
-  <header class="sticky top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-hairline shadow-[0_1px_4px_rgba(0,0,0,0.03)]">
-    <!-- Top Main Bar -->
-    <div class="max-w-fhd mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-      <!-- Brand Logo -->
-      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
-        <img id="header-logo-img" src="../shared/assets/logo-mark.png" alt="Doors Gallery Logo" class="h-8 sm:h-9 w-auto object-contain"/>
-        <div class="flex flex-col">
-          <span class="font-headline text-sm sm:text-[15px] font-semibold tracking-[0.14em] text-ink uppercase leading-none group-hover:text-gold-dark transition-colors" id="header-brand-title">DOORS GALLERY</span>
-          <span class="text-[9px] font-label uppercase tracking-[0.18em] text-secondary mt-0.5 hidden sm:block">Architectural Doors</span>
-        </div>
-      </a>
-
-      <!-- Desktop Primary Links -->
-      <nav class="hidden lg:flex items-center gap-6">
-        <a href="catalog.html" class="font-label text-[11px] font-medium uppercase tracking-[0.14em] text-on-surface hover:text-gold-dark border-b-2 border-transparent hover:border-gold py-1 transition-all">Catalog</a>
-        <a href="#categories-section" class="font-label text-[11px] font-medium uppercase tracking-[0.14em] text-on-surface-variant hover:text-gold-dark border-b-2 border-transparent hover:border-gold py-1 transition-all">Categories</a>
-        <a href="#new-arrivals" class="font-label text-[11px] font-medium uppercase tracking-[0.14em] text-on-surface-variant hover:text-gold-dark border-b-2 border-transparent hover:border-gold py-1 transition-all">New Models</a>
-        <a href="#bestsellers" class="font-label text-[11px] font-medium uppercase tracking-[0.14em] text-on-surface-variant hover:text-gold-dark border-b-2 border-transparent hover:border-gold py-1 transition-all">Best Sellers</a>
-        <a href="#systems" class="font-label text-[11px] font-medium uppercase tracking-[0.14em] text-on-surface-variant hover:text-gold-dark border-b-2 border-transparent hover:border-gold py-1 transition-all">8 Systems</a>
-        <a href="#projects" class="font-label text-[11px] font-medium uppercase tracking-[0.14em] text-on-surface-variant hover:text-gold-dark border-b-2 border-transparent hover:border-gold py-1 transition-all">Projects</a>
-      </nav>
-
-      <!-- Right Utility Actions -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a id="header-phone" href="tel:+18009427678" class="hidden xl:inline-block font-label text-[11px] tracking-wider text-on-surface-variant hover:text-gold-dark transition-colors">+1 (800) 942-7678</a>
-
-        <!-- Spec List Button -->
-        <button onclick="toggleSpecDrawer(true)" class="border border-hairline bg-surface-low hover:border-gold px-2.5 py-1.5 font-label text-[11px] uppercase tracking-wider text-on-surface flex items-center gap-1.5 transition-colors">
-          <span class="hidden sm:inline">Spec List</span>
-          <span class="material-symbols-outlined text-[15px] sm:hidden">list_alt</span>
-          <span class="font-mono font-semibold text-gold-dark" id="spec-list-counter">[0]</span>
-        </button>
-
-        <!-- Primary CTA (Compact Black & Gold Accent) -->
-        <a href="#inquiry" class="hidden sm:inline-flex items-center justify-center bg-ink text-gold-light border border-gold/50 hover:bg-gold hover:text-white font-label text-[10px] font-medium uppercase tracking-[0.16em] px-3.5 py-2 transition-colors">
-          Request Quote
-        </a>
-
-        <!-- Subtle Light Admin Icon -->
-        <a href="../admin/index.html" title="Admin CMS" class="w-8 h-8 rounded-full border border-hairline bg-surface-low text-on-surface-variant hover:border-gold hover:text-gold-dark hidden sm:flex items-center justify-center transition-colors">
-          <span class="material-symbols-outlined text-[16px]">tune</span>
-        </a>
-
-        <!-- Mobile Menu Hamburger -->
-        <button onclick="toggleMobileMenu()" class="lg:hidden w-9 h-9 border border-hairline bg-white text-ink flex items-center justify-center hover:border-gold" aria-label="Toggle Menu">
-          <span class="material-symbols-outlined text-[20px]" id="mobile-menu-icon">menu</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Banner Category Menu Strip (Doors LA Style) -->
-    <div class="border-t border-hairline bg-surface-low">
-      <div class="max-w-fhd mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar" id="header-category-bar">
-        <!-- Populated dynamically with Categories + Promo link -->
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Dropdown -->
-    <div id="mobile-nav-drawer" class="hidden lg:hidden bg-white border-t border-hairline shadow-lg">
-      <div class="max-w-fhd mx-auto px-4 py-4 space-y-3">
-        <div class="grid grid-cols-2 gap-2">
-          <a href="catalog.html" onclick="toggleMobileMenu(false)" class="px-3 py-2 bg-surface-low text-xs font-label uppercase tracking-wider text-ink border border-hairline">Full Catalog</a>
-          <a href="#new-arrivals" onclick="toggleMobileMenu(false)" class="px-3 py-2 bg-surface-low text-xs font-label uppercase tracking-wider text-ink border border-hairline">New Models</a>
-          <a href="#bestsellers" onclick="toggleMobileMenu(false)" class="px-3 py-2 bg-surface-low text-xs font-label uppercase tracking-wider text-ink border border-hairline">Best Sellers</a>
-          <a href="#systems" onclick="toggleMobileMenu(false)" class="px-3 py-2 bg-surface-low text-xs font-label uppercase tracking-wider text-ink border border-hairline">8 Door Systems</a>
-          <a href="#projects" onclick="toggleMobileMenu(false)" class="px-3 py-2 bg-surface-low text-xs font-label uppercase tracking-wider text-ink border border-hairline">Projects</a>
-          <a href="page.html" onclick="toggleMobileMenu(false)" class="px-3 py-2 bg-surface-low text-xs font-label uppercase tracking-wider text-ink border border-hairline">About Studio</a>
-        </div>
-        <div class="pt-2 border-t border-hairline">
-          <div class="text-[10px] font-label uppercase tracking-widest text-secondary mb-2">Product Categories</div>
-          <div id="mobile-categories-list" class="flex flex-wrap gap-1.5"></div>
-        </div>
-        <div class="pt-2 border-t border-hairline flex items-center justify-between gap-2">
-          <a href="#inquiry" onclick="toggleMobileMenu(false)" class="flex-1 text-center bg-ink text-gold-light py-2.5 text-xs font-label uppercase tracking-widest">Request Quote</a>
-          <a href="../admin/index.html" class="px-3 py-2.5 border border-hairline text-xs font-label uppercase tracking-wider text-on-surface-variant">Admin</a>
-        </div>
-      </div>
-    </div>
-  </header>
+  <!-- ================= A. ADMIN-MANAGED GLOBAL HEADER ================= -->
+  <header id="site-header"></header>
 
   <!-- NOTIFICATION TOAST -->
   <div class="fixed bottom-5 right-5 z-50 bg-white border-l-4 border-gold text-ink px-4 py-2.5 font-label text-[11px] uppercase tracking-wider shadow-lg transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none flex items-center gap-2" id="spec-toast">
@@ -372,87 +294,28 @@
             </div>
           </div>
 
-          <!-- Right Form -->
+          <!-- Right Form (Simplified: Full Name, Phone, Email) -->
           <div class="lg:col-span-7 bg-white p-5 sm:p-6 border border-hairline">
-            <form class="space-y-4" id="architectural-inquiry-form" onsubmit="handlePublicInquirySubmit(event)">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label class="block font-label text-[10px] uppercase tracking-wider text-secondary mb-1">Project Type *</label>
-                  <select class="w-full bg-surface-low border border-hairline px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-gold" id="inq-project-type" required>
-                    <option value="" disabled selected>Select project type...</option>
-                    <option value="Residential Remodel / Custom Home">Residential Remodel / Custom Home</option>
-                    <option value="Multi-Unit / Villa">Multi-Unit / Luxury Villa</option>
-                    <option value="Commercial Office">Commercial Office</option>
-                    <option value="Hospitality / Retail">Hospitality / Boutique Retail</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label class="block font-label text-[10px] uppercase tracking-wider text-secondary mb-1">Estimated Openings *</label>
-                  <select class="w-full bg-surface-low border border-hairline px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-gold" id="inq-openings" required>
-                    <option value="" disabled selected>Quantity of doors...</option>
-                    <option value="1-5">1 – 5 Doors</option>
-                    <option value="6-15">6 – 15 Doors (Full Home)</option>
-                    <option value="16-40">16 – 40 Doors</option>
-                    <option value="40+">40+ Doors</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Systems Multi-Select -->
+            <form class="space-y-4" id="architectural-inquiry-form" onsubmit="handlePublicInquirySubmit(event)" novalidate>
               <div>
-                <label class="block font-label text-[10px] uppercase tracking-wider text-secondary mb-1.5">Systems of Interest</label>
-                <div class="flex flex-wrap gap-1.5" id="inq-systems-selection">
-                  <button type="button" class="spec-pill px-2.5 py-1 bg-surface-low border border-hairline text-on-surface font-label text-[10px] uppercase tracking-wider hover:border-gold transition-colors" onclick="togglePill(this)">Single Swing</button>
-                  <button type="button" class="spec-pill px-2.5 py-1 bg-surface-low border border-hairline text-on-surface font-label text-[10px] uppercase tracking-wider hover:border-gold transition-colors" onclick="togglePill(this)">Single Pocket</button>
-                  <button type="button" class="spec-pill px-2.5 py-1 bg-surface-low border border-hairline text-on-surface font-label text-[10px] uppercase tracking-wider hover:border-gold transition-colors" onclick="togglePill(this)">Double Swing / Pocket</button>
-                  <button type="button" class="spec-pill px-2.5 py-1 bg-surface-low border border-hairline text-on-surface font-label text-[10px] uppercase tracking-wider hover:border-gold transition-colors" onclick="togglePill(this)">Concealed Barn</button>
-                  <button type="button" class="spec-pill px-2.5 py-1 bg-surface-low border border-hairline text-on-surface font-label text-[10px] uppercase tracking-wider hover:border-gold transition-colors" onclick="togglePill(this)">Bypass / Bifold</button>
-                </div>
+                <label class="block font-label text-[10px] uppercase tracking-wider text-secondary mb-1">Full Name (Name & Surname) *</label>
+                <input type="text" id="inq-name" required placeholder="e.g. Alex Morgan" class="w-full bg-surface-low border border-hairline focus:bg-white px-3 py-2.5 text-xs text-on-surface focus:outline-none focus:border-gold"/>
+                <p id="inq-name-error" class="hidden text-[11px] text-red-600 mt-1">Please enter both your first name and last name separated by a space.</p>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label class="block font-label text-[10px] uppercase tracking-wider text-secondary mb-1">Preferred Finish</label>
-                  <select class="w-full bg-surface-low border border-hairline px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-gold" id="inq-finish">
-                    <option value="Smoked European Fumed Oak">Smoked European Oak</option>
-                    <option value="American Black Walnut">American Black Walnut</option>
-                    <option value="Primed for Paint / Plaster">Primed for Wall Paint / Plaster</option>
-                    <option value="Fluted Glass & Anodized Alu">Fluted Glass & Aluminum</option>
-                    <option value="Micro-Cement / Stone Veneer">Stone / Concrete Veneer</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label class="block font-label text-[10px] uppercase tracking-wider text-secondary mb-1">City / State *</label>
-                  <input type="text" id="inq-location" required placeholder="e.g. Los Angeles, CA" class="w-full bg-surface-low border border-hairline px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-gold"/>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label class="block font-label text-[10px] uppercase tracking-wider text-secondary mb-1">Your Name / Studio *</label>
-                  <input type="text" id="inq-name" required placeholder="Full Name or Company" class="w-full bg-surface-low border border-hairline px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-gold"/>
+                  <label class="block font-label text-[10px] uppercase tracking-wider text-secondary mb-1">Phone Number *</label>
+                  <input type="tel" id="inq-phone" required placeholder="(310) 555-0199" class="w-full bg-surface-low border border-hairline focus:bg-white px-3 py-2.5 text-xs text-on-surface focus:outline-none focus:border-gold"/>
                 </div>
 
                 <div>
                   <label class="block font-label text-[10px] uppercase tracking-wider text-secondary mb-1">Email Address *</label>
-                  <input type="email" id="inq-email" required placeholder="name@email.com" class="w-full bg-surface-low border border-hairline px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-gold"/>
+                  <input type="email" id="inq-email" required placeholder="name@email.com" class="w-full bg-surface-low border border-hairline focus:bg-white px-3 py-2.5 text-xs text-on-surface focus:outline-none focus:border-gold"/>
                 </div>
               </div>
 
-              <!-- File Attach -->
-              <div class="p-3 bg-surface-low border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="material-symbols-outlined text-gold-dark text-[18px]">upload_file</span>
-                  <span class="text-[11px] text-on-surface-variant">Optional: Attach Door Schedule or Floorplan (PDF, DWG, XLS)</span>
-                </div>
-                <label class="cursor-pointer bg-white border border-hairline hover:border-gold text-ink px-3 py-1.5 font-label text-[10px] uppercase tracking-wider text-center shrink-0">
-                  Attach File
-                  <input type="file" id="inq-file-input" class="hidden" onchange="handleInqFile(this)"/>
-                </label>
-              </div>
-              <div class="hidden text-gold-dark font-label text-[10px] uppercase tracking-wider" id="inq-file-display"></div>
+              <p id="inq-form-error" class="hidden text-[11px] text-red-600"></p>
 
               <button type="submit" class="w-full bg-ink text-gold-light border border-gold/50 hover:bg-gold hover:text-white py-3 font-label text-xs font-medium uppercase tracking-[0.18em] transition-colors flex items-center justify-center gap-2">
                 <span>Submit Quote Request</span>
@@ -569,6 +432,7 @@
     </div>
   </aside>
 
+  <script type="module" src="js/site-header.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

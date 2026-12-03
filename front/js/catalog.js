@@ -29,21 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-window.toggleMobileMenu = function(forceState) {
-  const drawer = document.getElementById('mobile-nav-drawer');
-  const icon = document.getElementById('mobile-menu-icon');
-  if (!drawer) return;
-  const shouldOpen = forceState !== undefined ? forceState : drawer.classList.contains('hidden');
-  drawer.classList.toggle('hidden', !shouldOpen);
-  if (icon) icon.textContent = shouldOpen ? 'close' : 'menu';
-};
-
 function syncBranding() {
-  const settings = store.getSettings();
-  const logoImg = document.getElementById('header-logo-img');
-  if (logoImg && settings.logoUrl) logoImg.src = settings.logoUrl;
-  const brandTitle = document.getElementById('header-brand-title');
-  if (brandTitle && settings.companyName) brandTitle.textContent = settings.companyName;
+  // Header branding is managed by site-header.js
 }
 
 function populateFilterDropdowns() {

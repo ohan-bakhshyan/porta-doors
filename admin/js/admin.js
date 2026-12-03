@@ -65,6 +65,9 @@ window.switchTab = function(tabName) {
     promotions: 'Promotions & Product Groups',
     projects: 'Completed Case Studies',
     inquiries: 'Order Requests & Deal Pipeline',
+    'header-nav': 'Header Navigation Builder',
+    pages: 'Static Pages & Rich Content',
+    'homepage-sections': 'Homepage Sections (Password Protected)',
     settings: 'Showroom Settings & Security'
   };
   if (titleEl) titleEl.textContent = titles[tabName] || 'Overview';
@@ -90,6 +93,9 @@ function loadAllViews() {
   renderPromosTable();
   renderProjectsTable();
   renderInquiriesTable();
+  renderHeaderNavEditor();
+  renderPagesTable();
+  renderHomepageSectionsTable();
   loadSettingsForm();
   updateBadgeCounts();
 }
@@ -101,6 +107,8 @@ function updateBadgeCounts() {
   const promos = store.getPromotions().filter(p => p.isActive);
   const projects = store.getProjects();
   const inquiries = store.getInquiries().filter(i => i.status === 'new');
+  const navItems = store.getHeaderNav();
+  const pages = store.getPages();
 
   const setBadge = (id, count) => {
     const el = document.getElementById(id);
@@ -113,6 +121,8 @@ function updateBadgeCounts() {
   setBadge('badge-promos-count', promos.length);
   setBadge('badge-projects-count', projects.length);
   setBadge('badge-inquiries-count', inquiries.length);
+  setBadge('badge-nav-count', navItems.length);
+  setBadge('badge-pages-count', pages.length);
 }
 
 function showToast(msg) {
@@ -1461,6 +1471,20 @@ window.viewInquiryDossier = function(id) {
       </div>
     ` : ''}
 
+    ${inq.additionalInfo && Object.keys(inq.additionalInfo).length > 0 ? `
+      <div style="margin-bottom:16px; padding:12px; background:var(--color-gold-tint); border:1px solid var(--color-gold);">
+        <label class="form-label" style="color:var(--color-gold-dark); margin-bottom:6px; display:block;">Additional Information (Captured Automatically from Page)</label>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px; font-size:12px;">
+          ${Object.entries(inq.additionalInfo).map(([key, val]) => `
+            <div style="background:#fff; padding:6px 8px; border:1px solid var(--color-outline-variant);">
+              <div style="font-size:10px; text-transform:uppercase; color:var(--color-secondary);">${Utils.escapeHtml(key.replace(/([A-Z])/g, ' $1'))}</div>
+              <div style="font-weight:600; color:var(--color-primary); margin-top:2px;">${Utils.escapeHtml(String(val ?? '—'))}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
+
     <div style="margin-bottom:16px;">
       <label class="form-label">Configured Door Items</label>
       <div style="margin-top:6px;">${itemsHtml || '<div style="color:var(--color-secondary); font-size:12px;">General quote inquiry (no specific slab pre-selected).</div>'}</div>
@@ -1632,17 +1656,7 @@ function loadSettingsForm() {
     `).join('');
   }
 
-  // Section configs
-  setVal('setting-sec-categories-title', settings.sectionConfigs?.categories?.title || 'Product Categories');
-  setVal('setting-sec-categories-enabled', settings.sectionConfigs?.categories?.enabled !== false ? 'true' : 'false');
-  setVal('setting-sec-arrivals-title', settings.sectionConfigs?.newArrivals?.title);
-  setVal('setting-sec-arrivals-enabled', settings.sectionConfigs?.newArrivals?.enabled !== false ? 'true' : 'false');
-  setVal('setting-sec-bestsellers-title', settings.sectionConfigs?.bestSellers?.title);
-  setVal('setting-sec-bestsellers-enabled', settings.sectionConfigs?.bestSellers?.enabled !== false ? 'true' : 'false');
-  setVal('setting-sec-systems-title', settings.sectionConfigs?.mechanicalSystems?.title);
-  setVal('setting-sec-systems-enabled', settings.sectionConfigs?.mechanicalSystems?.enabled !== false ? 'true' : 'false');
-  setVal('setting-sec-projects-title', settings.sectionConfigs?.projects?.title);
-  setVal('setting-sec-projects-enabled', settings.sectionConfigs?.projects?.enabled !== false ? 'true' : 'false');
+  // Section visibility is managed on the dedicated password-protected Homepage Sections tab
 }
 
 window.saveGlobalSettings = function() {
@@ -1677,34 +1691,6 @@ window.saveGlobalSettings = function() {
       headline: heroBanners[0].headline,
       subheadline: heroBanners[0].subheadline,
       imageUrl: heroBanners[0].imageUrl
-    },
-    sectionConfigs: {
-      ...current.sectionConfigs,
-      categories: {
-        ...current.sectionConfigs?.categories,
-        title: document.getElementById('setting-sec-categories-title').value.trim(),
-        enabled: document.getElementById('setting-sec-categories-enabled').value === 'true'
-      },
-      newArrivals: {
-        ...current.sectionConfigs?.newArrivals,
-        title: document.getElementById('setting-sec-arrivals-title').value.trim(),
-        enabled: document.getElementById('setting-sec-arrivals-enabled').value === 'true'
-      },
-      bestSellers: {
-        ...current.sectionConfigs?.bestSellers,
-        title: document.getElementById('setting-sec-bestsellers-title').value.trim(),
-        enabled: document.getElementById('setting-sec-bestsellers-enabled').value === 'true'
-      },
-      mechanicalSystems: {
-        ...current.sectionConfigs?.mechanicalSystems,
-        title: document.getElementById('setting-sec-systems-title').value.trim(),
-        enabled: document.getElementById('setting-sec-systems-enabled').value === 'true'
-      },
-      projects: {
-        ...current.sectionConfigs?.projects,
-        title: document.getElementById('setting-sec-projects-title').value.trim(),
-        enabled: document.getElementById('setting-sec-projects-enabled').value === 'true'
-      }
     }
   };
 
@@ -1758,4 +1744,417 @@ window.resetToInitialSeed = function() {
 window.closeModal = function(modalId) {
   const m = document.getElementById(modalId);
   if (m) m.classList.remove('open');
+};
+
+/* ================= 13. HEADER NAVIGATION BUILDER ================= */
+let headerNavDraft = [];
+
+function renderHeaderNavEditor(useDraft = false) {
+  const container = document.getElementById('admin-header-nav-list');
+  if (!container) return;
+
+  if (!useDraft) {
+    headerNavDraft = JSON.parse(JSON.stringify(store.getHeaderNav()));
+  }
+
+  if (headerNavDraft.length === 0) {
+    container.innerHTML = '<div style="padding:24px; text-align:center; color:var(--color-secondary); border:1px solid var(--color-outline-variant); background:#fff;">No header items configured. Click "+ Add Top Menu Item" to begin.</div>';
+    return;
+  }
+
+  container.innerHTML = headerNavDraft.map((item, idx) => `
+    <div class="nav-editor-card">
+      <div style="display:grid; grid-template-columns: 1fr 1.2fr auto auto; gap:10px; align-items:center;">
+        <div>
+          <label class="form-label" style="font-size:10px;">Menu Label</label>
+          <input type="text" class="form-control" value="${Utils.escapeHtml(item.label || '')}"
+            oninput="updateNavDraftField(${idx}, 'label', this.value)" placeholder="e.g. Interior Doors">
+        </div>
+        <div>
+          <label class="form-label" style="font-size:10px;">Target Link (URL)</label>
+          <input type="text" class="form-control" value="${Utils.escapeHtml(item.href || '')}"
+            oninput="updateNavDraftField(${idx}, 'href', this.value)" placeholder="e.g. catalog.html?category=modern-collection">
+        </div>
+        <div style="padding-top:16px;">
+          <label style="display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer; white-space:nowrap;">
+            <input type="checkbox" ${item.visible !== false ? 'checked' : ''}
+              onchange="updateNavDraftField(${idx}, 'visible', this.checked)">
+            Visible
+          </label>
+        </div>
+        <div style="display:flex; gap:4px; padding-top:16px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="moveHeaderNavItem(${idx}, -1)" title="Move Up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="moveHeaderNavItem(${idx}, 1)" title="Move Down" ${idx === headerNavDraft.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="addHeaderSubItem(${idx})">+ Sub-item</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="removeHeaderNavItem(${idx})">✕</button>
+        </div>
+      </div>
+
+      ${(item.children || []).length > 0 ? `
+        <div style="margin-top:10px; padding-left:16px; border-left:2px solid var(--color-gold);">
+          <div style="font-size:10px; text-transform:uppercase; color:var(--color-secondary); letter-spacing:0.1em; margin-bottom:4px;">Dropdown Sub-Items (${item.children.length})</div>
+          ${item.children.map((child, cIdx) => `
+            <div class="nav-sub-row">
+              <input type="text" class="form-control" value="${Utils.escapeHtml(child.label || '')}"
+                oninput="updateNavSubDraftField(${idx}, ${cIdx}, 'label', this.value)" placeholder="Sub-item label">
+              <input type="text" class="form-control" value="${Utils.escapeHtml(child.href || '')}"
+                oninput="updateNavSubDraftField(${idx}, ${cIdx}, 'href', this.value)" placeholder="page.html?slug=... or catalog.html?category=...">
+              <label style="display:flex; align-items:center; gap:4px; font-size:11px; cursor:pointer;">
+                <input type="checkbox" ${child.visible !== false ? 'checked' : ''}
+                  onchange="updateNavSubDraftField(${idx}, ${cIdx}, 'visible', this.checked)">
+                Show
+              </label>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeHeaderSubItem(${idx}, ${cIdx})">✕</button>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `).join('');
+}
+
+window.updateNavDraftField = function(idx, field, val) {
+  if (headerNavDraft[idx]) headerNavDraft[idx][field] = val;
+};
+
+window.updateNavSubDraftField = function(parentIdx, childIdx, field, val) {
+  if (headerNavDraft[parentIdx]?.children?.[childIdx]) {
+    headerNavDraft[parentIdx].children[childIdx][field] = val;
+  }
+};
+
+window.addHeaderNavItem = function() {
+  headerNavDraft.push({
+    id: Utils.generateId('nav'),
+    label: 'New Section',
+    href: 'catalog.html',
+    sortOrder: headerNavDraft.length + 1,
+    visible: true,
+    children: []
+  });
+  renderHeaderNavEditor(true);
+};
+
+window.removeHeaderNavItem = function(idx) {
+  headerNavDraft.splice(idx, 1);
+  renderHeaderNavEditor(true);
+};
+
+window.moveHeaderNavItem = function(idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= headerNavDraft.length) return;
+  const temp = headerNavDraft[idx];
+  headerNavDraft[idx] = headerNavDraft[target];
+  headerNavDraft[target] = temp;
+  renderHeaderNavEditor(true);
+};
+
+window.addHeaderSubItem = function(parentIdx) {
+  if (!headerNavDraft[parentIdx]) return;
+  headerNavDraft[parentIdx].children = headerNavDraft[parentIdx].children || [];
+  headerNavDraft[parentIdx].children.push({
+    id: Utils.generateId('subnav'),
+    label: 'New Sub-Item',
+    href: 'catalog.html',
+    sortOrder: headerNavDraft[parentIdx].children.length + 1,
+    visible: true
+  });
+  renderHeaderNavEditor(true);
+};
+
+window.removeHeaderSubItem = function(parentIdx, childIdx) {
+  if (!headerNavDraft[parentIdx]?.children) return;
+  headerNavDraft[parentIdx].children.splice(childIdx, 1);
+  renderHeaderNavEditor(true);
+};
+
+window.saveHeaderNavChanges = function() {
+  store.saveHeaderNav(headerNavDraft);
+  updateBadgeCounts();
+  showToast('Header navigation saved and published live.');
+};
+
+/* ================= 14. STATIC PAGES & QUILL RICH-TEXT EDITOR ================= */
+let pageQuillInstance = null;
+
+function ensurePageQuillEditor() {
+  const editorContainer = document.getElementById('page-quill-editor');
+  const fallbackArea = document.getElementById('page-fallback-textarea');
+  if (!editorContainer) return null;
+
+  if (typeof window.Quill !== 'undefined') {
+    if (!pageQuillInstance) {
+      pageQuillInstance = new window.Quill('#page-quill-editor', {
+        theme: 'snow',
+        placeholder: 'Write and style page content here...',
+        modules: {
+          toolbar: [
+            [{ header: [1, 2, 3, false] }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ list: 'ordered' }, { list: 'bullet' }],
+            ['blockquote', 'link'],
+            [{ align: [] }],
+            ['clean']
+          ]
+        }
+      });
+    }
+    editorContainer.style.display = 'block';
+    if (fallbackArea) fallbackArea.style.display = 'none';
+    return pageQuillInstance;
+  }
+
+  // Graceful fallback if CDN is unavailable
+  editorContainer.style.display = 'none';
+  if (fallbackArea) fallbackArea.style.display = 'block';
+  return null;
+}
+
+function renderPagesTable() {
+  const tbody = document.getElementById('pages-table-body');
+  if (!tbody) return;
+  const pages = store.getPages();
+
+  if (pages.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--color-secondary);">No static pages created yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = pages.map(p => `
+    <tr>
+      <td><strong>${Utils.escapeHtml(p.title)}</strong></td>
+      <td><code>page.html?slug=${Utils.escapeHtml(p.slug)}</code></td>
+      <td style="font-size:12px; color:var(--color-secondary);">${Utils.escapeHtml(p.subtitle || '—')}</td>
+      <td>${p.showContactBlock !== false ? 'Shown' : 'Hidden'}</td>
+      <td>
+        <span class="status-pill ${p.isActive !== false ? 'status-active' : 'status-inactive'}">
+          ${p.isActive !== false ? 'Published' : 'Hidden'}
+        </span>
+      </td>
+      <td>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openPageEditorModal('${p.id}')">Edit Content</button>
+          <a href="../front/page.html?slug=${encodeURIComponent(p.slug)}" target="_blank" class="btn btn-secondary btn-sm">Preview ↗</a>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteStaticPage('${p.id}')">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+window.openPageEditorModal = function(pageId = null) {
+  const modal = document.getElementById('modal-page-editor');
+  const form = document.getElementById('page-editor-form');
+  form.reset();
+
+  const quill = ensurePageQuillEditor();
+  const fallback = document.getElementById('page-fallback-textarea');
+
+  if (pageId) {
+    const page = store.getPageById(pageId);
+    if (!page) return;
+    document.getElementById('page-editor-modal-title').textContent = `Edit Page: ${page.title}`;
+    document.getElementById('page-edit-id').value = page.id;
+    document.getElementById('page-edit-title').value = page.title || '';
+    document.getElementById('page-edit-slug').value = page.slug || '';
+    document.getElementById('page-edit-subtitle').value = page.subtitle || '';
+    document.getElementById('page-edit-heroImage').value = page.heroImage || '';
+    document.getElementById('page-edit-showContact').value = page.showContactBlock !== false ? 'true' : 'false';
+    document.getElementById('page-edit-isActive').value = page.isActive !== false ? 'true' : 'false';
+
+    if (quill) {
+      quill.root.innerHTML = page.contentHtml || '';
+    } else if (fallback) {
+      fallback.value = page.contentHtml || '';
+    }
+  } else {
+    document.getElementById('page-editor-modal-title').textContent = 'Create New Static Page';
+    document.getElementById('page-edit-id').value = '';
+    document.getElementById('page-edit-showContact').value = 'true';
+    document.getElementById('page-edit-isActive').value = 'true';
+    if (quill) {
+      quill.root.innerHTML = '';
+    } else if (fallback) {
+      fallback.value = '';
+    }
+  }
+
+  modal.classList.add('open');
+};
+
+window.handlePageEditorSubmit = function(e) {
+  e.preventDefault();
+  const id = document.getElementById('page-edit-id').value;
+  const title = document.getElementById('page-edit-title').value.trim();
+  const slug = document.getElementById('page-edit-slug').value.trim() || Utils.slugify(title);
+  const subtitle = document.getElementById('page-edit-subtitle').value.trim();
+  const heroImage = document.getElementById('page-edit-heroImage').value.trim();
+  const showContactBlock = document.getElementById('page-edit-showContact').value === 'true';
+  const isActive = document.getElementById('page-edit-isActive').value === 'true';
+
+  const contentHtml = pageQuillInstance
+    ? pageQuillInstance.root.innerHTML
+    : (document.getElementById('page-fallback-textarea')?.value || '');
+
+  store.savePage({
+    id: id || undefined,
+    title,
+    slug,
+    subtitle,
+    heroImage,
+    showContactBlock,
+    isActive,
+    contentHtml
+  });
+
+  closeModal('modal-page-editor');
+  renderPagesTable();
+  updateBadgeCounts();
+  showToast(`Static page "${title}" saved.`);
+};
+
+window.deleteStaticPage = function(id) {
+  const page = store.getPageById(id);
+  if (!page) return;
+  if (confirm(`Delete static page "${page.title}"?`)) {
+    store.deletePage(id);
+    renderPagesTable();
+    updateBadgeCounts();
+    showToast('Static page deleted.');
+  }
+};
+
+/* ================= 15. HOMEPAGE SECTIONS (PASSWORD-VERIFIED TOGGLES) ================= */
+const MANAGED_HOMEPAGE_SECTIONS = [
+  { key: 'categories', label: 'Product Categories Showcase', defaultTitle: 'Product Categories' },
+  { key: 'newArrivals', label: 'New Models Carousel', defaultTitle: 'New Models' },
+  { key: 'bestSellers', label: 'Category Best Sellers Carousel', defaultTitle: 'Category Best Sellers' },
+  { key: 'mechanicalSystems', label: '8 Mechanical Door Systems', defaultTitle: '8 Mechanical Door Systems' },
+  { key: 'projects', label: 'Completed Projects & Feedback', defaultTitle: 'Completed Projects' }
+];
+
+let pendingSectionToggle = null;
+
+function renderHomepageSectionsTable() {
+  const tbody = document.getElementById('homepage-sections-table-body');
+  if (!tbody) return;
+  const settings = store.getSettings();
+  const configs = settings.sectionConfigs || {};
+
+  tbody.innerHTML = MANAGED_HOMEPAGE_SECTIONS.map(sec => {
+    const cfg = configs[sec.key] || {};
+    const isEnabled = cfg.enabled !== false;
+    const titleVal = cfg.title || sec.defaultTitle;
+
+    return `
+      <tr>
+        <td>
+          <strong>${Utils.escapeHtml(sec.label)}</strong>
+          <div style="font-size:11px; color:var(--color-secondary);">Key: <code>${sec.key}</code></div>
+        </td>
+        <td>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="text" id="hp-sec-title-${sec.key}" class="form-control" style="max-width:260px;" value="${Utils.escapeHtml(titleVal)}">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="saveHomepageSectionTitle('${sec.key}')">Save Title</button>
+          </div>
+        </td>
+        <td>
+          <span class="status-pill ${isEnabled ? 'status-active' : 'status-inactive'}">
+            ${isEnabled ? 'Visible on Homepage' : 'Hidden'}
+          </span>
+        </td>
+        <td>
+          <label class="dg-toggle-switch" title="Requires admin password to toggle">
+            <input type="checkbox" id="hp-sec-toggle-${sec.key}" ${isEnabled ? 'checked' : ''}
+              onchange="requestSectionToggle('${sec.key}', this)">
+            <span class="dg-toggle-slider"></span>
+          </label>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+window.saveHomepageSectionTitle = function(sectionKey) {
+  const input = document.getElementById(`hp-sec-title-${sectionKey}`);
+  if (!input) return;
+  const current = store.getSettings();
+  const sectionConfigs = { ...(current.sectionConfigs || {}) };
+  sectionConfigs[sectionKey] = {
+    ...(sectionConfigs[sectionKey] || {}),
+    title: input.value.trim()
+  };
+  store.saveSettings({ ...current, sectionConfigs });
+  showToast('Section title updated.');
+};
+
+window.requestSectionToggle = function(sectionKey, checkboxEl) {
+  const desiredState = checkboxEl.checked;
+  const secMeta = MANAGED_HOMEPAGE_SECTIONS.find(s => s.key === sectionKey);
+
+  // Immediately revert visually until password is verified
+  checkboxEl.checked = !desiredState;
+
+  pendingSectionToggle = {
+    sectionKey,
+    desiredState,
+    label: secMeta?.label || sectionKey
+  };
+
+  const desc = document.getElementById('section-pw-prompt-desc');
+  const errEl = document.getElementById('section-pw-error');
+  const pwInput = document.getElementById('section-pw-input');
+
+  if (desc) {
+    desc.innerHTML = `You are about to turn <strong>${Utils.escapeHtml(pendingSectionToggle.label)}</strong> <strong>${desiredState ? 'ON (Visible)' : 'OFF (Hidden)'}</strong>. Enter your admin password to confirm.`;
+  }
+  if (errEl) {
+    errEl.style.display = 'none';
+    errEl.textContent = '';
+  }
+  if (pwInput) {
+    pwInput.value = '';
+  }
+
+  document.getElementById('modal-section-password')?.classList.add('open');
+  setTimeout(() => pwInput?.focus(), 60);
+};
+
+window.cancelSectionPasswordPrompt = function() {
+  pendingSectionToggle = null;
+  closeModal('modal-section-password');
+  renderHomepageSectionsTable();
+};
+
+window.confirmSectionPasswordChange = function(e) {
+  e.preventDefault();
+  if (!pendingSectionToggle) return;
+
+  const pwInput = document.getElementById('section-pw-input');
+  const errEl = document.getElementById('section-pw-error');
+  const password = pwInput?.value || '';
+
+  const check = store.verifyCurrentAdminPassword(password);
+  if (!check.success) {
+    if (errEl) {
+      errEl.textContent = check.error || 'Incorrect password.';
+      errEl.style.display = 'block';
+    }
+    pwInput?.select();
+    return;
+  }
+
+  const { sectionKey, desiredState, label } = pendingSectionToggle;
+  const current = store.getSettings();
+  const sectionConfigs = { ...(current.sectionConfigs || {}) };
+  sectionConfigs[sectionKey] = {
+    ...(sectionConfigs[sectionKey] || {}),
+    enabled: desiredState
+  };
+
+  store.saveSettings({ ...current, sectionConfigs });
+  pendingSectionToggle = null;
+  closeModal('modal-section-password');
+  renderHomepageSectionsTable();
+  showToast(`${label} is now ${desiredState ? 'Visible' : 'Hidden'} on the homepage.`);
 };
